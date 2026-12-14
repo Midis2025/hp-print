@@ -1,0 +1,20 @@
+/* Printform Design Tokens — Premium Technology Retail (Minimal Editorial) */
+
+:root {
+  --color-bg-main: #F8F9F7;
+  --color-surface-white: #FFFFFF;
+  --color-text-primary: #18232D;
+  --color-text-secondary: #64748B;
+  --color-accent: #315D7D;
+  --color-accent-hover: #254861;
+  --color-bg-secondary: #E8EDF1;
+  --color-border: #E2E6E9;
+  --color-footer-dark: #18232D;
+  --color-footer-text: #D1D8DF;
+  --color-footer-muted: #8FA0B0;
+
+  --container-max: 1440px;
+  --radius-sharp: 2px;
+  --radius-subtle: 4px;
+  --radius-card: 6px;
+}
