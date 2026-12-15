@@ -22,7 +22,7 @@ export function HeroSection() {
               transition={{ duration: 0.45, delay: 0.04, ease: EASE_OUT_EXPO }}
               className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#315D7D] mb-4"
             >
-              Printform Hardware Series · Demo
+              Printform Hardware Series
             </motion.p>
 
             <h1 className="pf-hero-title text-[#18232D]">

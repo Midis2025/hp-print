@@ -17,11 +17,10 @@ export function Footer() {
           <div className="lg:col-span-4 pr-0 lg:pr-8">
             <Link href="/" className="inline-flex items-center gap-2.5 mb-4">
               <Image
-                src="/images/brand/printform-logo.svg"
+                src="/images/brand/printform-logo-light.svg"
                 alt=""
                 width={24}
                 height={24}
-                className="brightness-0 invert"
               />
               <span className="font-[family-name:var(--font-manrope)] text-[19px] font-semibold tracking-[-0.02em] text-white">
                 {siteConfig.brandName}

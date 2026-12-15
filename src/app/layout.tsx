@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { CookiePreferencesModal } from "@/components/consent/CookiePreferencesModal";
+import { LiveChatWidget } from "@/components/chat/LiveChatWidget";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 
 const manrope = Manrope({
@@ -55,6 +56,7 @@ export default function RootLayout({
           </main>
           <Footer />
           <CartDrawer />
+          <LiveChatWidget />
           <CookieBanner />
           <CookiePreferencesModal />
         </MotionProvider>

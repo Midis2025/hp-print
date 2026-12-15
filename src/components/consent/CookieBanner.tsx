@@ -31,7 +31,7 @@ export function CookieBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReduced ? undefined : { opacity: 0, y: 10 }}
           transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-          className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-lg z-40 bg-white border border-[#E2E6E9] rounded-[4px] shadow-md p-5"
+          className="fixed bottom-4 left-4 right-4 md:right-auto md:left-6 md:bottom-6 md:max-w-md z-40 bg-white border border-[#E2E6E9] rounded-[4px] shadow-md p-5"
         >
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-4">

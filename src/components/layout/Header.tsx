@@ -135,9 +135,6 @@ export function Header() {
               <span className="font-[family-name:var(--font-manrope)] text-[19px] font-semibold tracking-[-0.025em] text-[#18232D]">
                 {siteConfig.brandName}
               </span>
-              <span className="hidden sm:inline-block text-[11px] font-medium uppercase tracking-[0.08em] text-[#64748B] border-l border-[#E2E6E9] pl-2.5 ml-0.5">
-                Demo
-              </span>
             </Link>
           </div>
 

@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-  <rect x="3" y="8" width="22" height="12" rx="1.5" stroke="#18232D" stroke-width="1.75"/>
-  <path d="M8 8V4.5C8 3.67157 8.67157 3 9.5 3H18.5C19.3284 3 20 3.67157 20 4.5V8" stroke="#18232D" stroke-width="1.75"/>
-  <rect x="7" y="15" width="14" height="10" rx="1" fill="#F8F9F7" stroke="#315D7D" stroke-width="1.75"/>
-  <line x1="10" y1="19" x2="18" y2="19" stroke="#315D7D" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="10" y1="22" x2="15" y2="22" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="21" cy="11.5" r="1" fill="#315D7D"/>
+  <!-- Geometric precision paper-fold & registration trademark -->
+  <path
+    d="M5 4.5C5 3.67157 5.67157 3 6.5 3H16.5L23 9.5V23.5C23 24.3284 22.3284 25 21.5 25H6.5C5.67157 25 5 24.3284 5 23.5V4.5Z"
+    fill="#18232D"
+  />
+  <path d="M16.5 3L23 9.5H17.5C16.9477 9.5 16.5 9.05228 16.5 8.5V3Z" fill="#315D7D" />
+  <rect x="9" y="13.5" width="10" height="2" rx="0.75" fill="#FFFFFF" />
+  <rect x="9" y="17.5" width="6.5" height="2" rx="0.75" fill="#9FB0C0" />
 </svg>
