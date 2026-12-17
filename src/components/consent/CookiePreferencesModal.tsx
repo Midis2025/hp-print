@@ -86,7 +86,7 @@ function CookieModalContent({
               <div>
                 <p className="text-[14px] font-medium text-[#18232D]">Strictly Necessary</p>
                 <p className="text-[12.5px] text-[#64748B] mt-0.5">
-                  Required for shopping cart persistence and storing your consent choice.
+                  Required to store your cookie consent choice. No support form details are saved.
                 </p>
               </div>
               <span className="text-[12px] font-medium text-[#315D7D] shrink-0">Always Active</span>

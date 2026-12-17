@@ -62,11 +62,6 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                     <p className="text-[14.5px] sm:text-[15px] text-[#64748B] leading-relaxed">
                       {item.answer}
                     </p>
-                    {item.isDemoPolicyNote && (
-                      <p className="mt-2 text-[12px] font-medium text-[#315D7D]">
-                        Note: Placeholder commercial policy pending client approval.
-                      </p>
-                    )}
                   </div>
                 </motion.div>
               )}

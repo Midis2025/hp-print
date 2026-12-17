@@ -2,8 +2,8 @@ export interface EnquiryPayload {
   fullName: string;
   email: string;
   phone?: string;
-  enquiryType: "general" | "product" | "bulk-office" | "support";
-  productSlug?: string;
+  enquiryType: "general" | "printer-support" | "website-feedback";
+  serviceSlug?: string;
   subject: string;
   message: string;
   privacyConsent: boolean;

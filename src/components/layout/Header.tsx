@@ -2,25 +2,20 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronDown, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { headerNavItems } from "@/config/navigation";
-import { categories } from "@/data/categories";
-import { useCartStore } from "@/store/cartStore";
-import { useHydrated } from "@/hooks/useHydrated";
+import { services } from "@/data/services";
 import { cn } from "@/lib/format";
+import { TollFreeContact } from "@/components/support/TollFreeContact";
 import { EASE_OUT_EXPO, MOTION_DURATION } from "@/lib/motion";
 
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const hydrated = useHydrated();
   const prefersReduced = useReducedMotion();
-  const items = useCartStore((s) => s.items);
-  const openDrawer = useCartStore((s) => s.openDrawer);
 
   const [catOpenPath, setCatOpenPath] = useState<string | null>(null);
   const [searchOpenPath, setSearchOpenPath] = useState<string | null>(null);
@@ -35,10 +30,6 @@ export function Header() {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const mobileCloseBtnRef = useRef<HTMLButtonElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
-
-  const totalItems = hydrated
-    ? items.reduce((sum, item) => sum + item.quantity, 0)
-    : 0;
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -89,25 +80,28 @@ export function Header() {
     const trimmed = searchQuery.trim();
     setSearchOpenPath(null);
     if (trimmed) {
-      router.push(`/shop?q=${encodeURIComponent(trimmed)}`);
+      router.push(`/services?q=${encodeURIComponent(trimmed)}`);
     } else {
-      router.push("/shop");
+      router.push("/services");
     }
   }
 
   return (
     <>
       <div className="bg-[#E8EDF1] border-b border-[#E2E6E9] text-[#18232D]">
-        <div className="pf-container py-2 flex items-center justify-center text-center">
+        <div className="pf-container py-2 flex items-center justify-center text-center lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
+          <span className="hidden lg:block" aria-hidden="true" />
           <p className="text-[12px] sm:text-[12.5px] leading-snug text-[#18232D]">
             {siteConfig.announcementText}
           </p>
+          <TollFreeContact variant="header" className="hidden lg:inline-flex justify-self-end" />
         </div>
       </div>
 
       <header className="sticky top-0 z-40 bg-white border-b border-[#E2E6E9]">
-        <div className="pf-container h-16 md:h-[72px] flex items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
+        <div className="pf-container h-16 md:h-[72px] flex items-center justify-between gap-4 xl:gap-6">
+          {/* Left: Mobile Trigger + Neutral Text Wordmark */}
+          <div className="flex items-center gap-3">
             <button
               ref={mobileTriggerRef}
               type="button"
@@ -122,26 +116,20 @@ export function Header() {
 
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 shrink-0 focus-visible:outline-2"
+              className="inline-flex items-center gap-2 shrink-0 focus-visible:outline-2"
               aria-label={`${siteConfig.brandName} homepage`}
             >
-              <Image
-                src="/images/brand/printform-logo.svg"
-                alt=""
-                width={26}
-                height={26}
-                priority
-              />
-              <span className="font-[family-name:var(--font-manrope)] text-[19px] font-semibold tracking-[-0.025em] text-[#18232D]">
+              <span className="font-[family-name:var(--font-manrope)] text-[20px] font-bold tracking-[-0.03em] text-[#18232D]">
                 {siteConfig.brandName}
               </span>
             </Link>
           </div>
 
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-8">
+          {/* Center: Support Navigation */}
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5 xl:gap-7">
             {headerNavItems.map((item) => {
               if (item.hasDropdown) {
-                const isCatActive = pathname.startsWith("/shop/category");
+                const isServicesActive = pathname.startsWith("/services");
                 return (
                   <div
                     key={item.label}
@@ -156,8 +144,8 @@ export function Header() {
                       aria-expanded={isCatOpen}
                       aria-haspopup="true"
                       className={cn(
-                        "relative inline-flex items-center gap-1 py-2 text-[14px] font-medium transition-colors duration-[250ms] cursor-pointer after:absolute after:bottom-1 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#315D7D] after:origin-left after:transition-transform after:duration-[250ms] after:ease-[cubic-bezier(0.22,1,0.36,1)]",
-                        isCatActive
+                        "relative inline-flex items-center gap-1 py-2 text-[14px] font-medium transition-colors duration-[250ms] cursor-pointer whitespace-nowrap after:absolute after:bottom-1 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#315D7D] after:origin-left after:transition-transform after:duration-[250ms] after:ease-[cubic-bezier(0.22,1,0.36,1)]",
+                        isServicesActive
                           ? "text-[#315D7D] after:scale-x-100"
                           : "text-[#18232D] hover:text-[#315D7D] after:scale-x-0 hover:after:scale-x-100"
                       )}
@@ -178,34 +166,34 @@ export function Header() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
                           transition={{ duration: MOTION_DURATION.nav, ease: EASE_OUT_EXPO }}
-                          className="absolute left-0 top-full pt-1 w-72 z-50"
+                          className="absolute left-0 top-full pt-1 w-80 z-50"
                         >
                           <div className="bg-white border border-[#E2E6E9] rounded-[4px] shadow-sm py-2">
                             <div className="px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#64748B]">
-                              Printer Categories
+                              Support Services
                             </div>
-                            {categories.map((cat) => (
+                            {services.map((svc) => (
                               <Link
-                                key={cat.slug}
-                                href={`/shop/category/${cat.slug}`}
+                                key={svc.slug}
+                                href={`/services/${svc.slug}`}
                                 onClick={() => setCatOpenPath(null)}
-                                className="block px-4 py-2.5 hover:bg-[#F8F9F7] transition-colors duration-150"
+                                className="block px-4 py-2 hover:bg-[#F8F9F7] transition-colors duration-150"
                               >
-                                <div className="text-[14px] font-medium text-[#18232D]">
-                                  {cat.name}
+                                <div className="text-[13.5px] font-medium text-[#18232D]">
+                                  {svc.title}
                                 </div>
                                 <div className="text-[12px] text-[#64748B] line-clamp-1">
-                                  {cat.idealFor}
+                                  {svc.categoryLabel}
                                 </div>
                               </Link>
                             ))}
                             <div className="mt-1 pt-1 border-t border-[#E2E6E9]">
                               <Link
-                                href="/shop"
+                                href="/services"
                                 onClick={() => setCatOpenPath(null)}
                                 className="block px-4 py-2 text-[13px] font-medium text-[#315D7D] hover:bg-[#F8F9F7] transition-colors duration-150"
                               >
-                                View All Printers →
+                                View All Support Services →
                               </Link>
                             </div>
                           </div>
@@ -219,14 +207,14 @@ export function Header() {
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
-                  : pathname === item.href || (item.href === "/shop" && pathname === "/shop");
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
               return (
                 <Link
                   key={item.label}
                   href={item.href}
                   className={cn(
-                    "relative py-2 text-[14px] font-medium transition-colors duration-[250ms] after:absolute after:bottom-1 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#315D7D] after:origin-left after:transition-transform after:duration-[250ms] after:ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "relative py-2 text-[14px] font-medium transition-colors duration-[250ms] whitespace-nowrap after:absolute after:bottom-1 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#315D7D] after:origin-left after:transition-transform after:duration-[250ms] after:ease-[cubic-bezier(0.22,1,0.36,1)]",
                     isActive
                       ? "text-[#315D7D] after:scale-x-100"
                       : "text-[#18232D] hover:text-[#315D7D] after:scale-x-0 hover:after:scale-x-100"
@@ -238,34 +226,29 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Right: Search Support & Get Support CTA */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpenPath(isSearchOpen ? null : pathname)}
-              aria-label={isSearchOpen ? "Close search" : "Search printers"}
+              aria-label={isSearchOpen ? "Close support search" : "Search support topics"}
               aria-expanded={isSearchOpen}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-[4px] text-[#18232D] hover:bg-[#F8F9F7] hover:text-[#315D7D] transition-colors duration-[180ms] cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-[4px] text-[#18232D] hover:bg-[#F8F9F7] hover:text-[#315D7D] transition-colors duration-[180ms] cursor-pointer"
             >
-              {isSearchOpen ? <X className="w-[18px] h-[18px]" /> : <Search className="w-[18px] h-[18px]" />}
+              {isSearchOpen ? (
+                <X className="w-[18px] h-[18px]" />
+              ) : (
+                <Search className="w-[18px] h-[18px]" />
+              )}
+              <span className="hidden xl:inline text-[13px] font-medium">Search Support</span>
             </button>
 
-            <button
-              type="button"
-              onClick={openDrawer}
-              aria-label={`Shopping cart with ${totalItems} items`}
-              className="relative inline-flex items-center gap-2 h-9 px-2.5 rounded-[4px] text-[#18232D] hover:bg-[#F8F9F7] hover:text-[#315D7D] transition-colors duration-[180ms] cursor-pointer"
+            <Link
+              href="/support-request"
+              className="inline-flex items-center justify-center h-9 px-3.5 sm:px-4 bg-[#315D7D] hover:bg-[#254861] text-white text-[13px] font-medium rounded-[4px] transition-[background-color,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] whitespace-nowrap"
             >
-              <ShoppingBag className="w-[18px] h-[18px]" />
-              <motion.span
-                key={totalItems}
-                initial={prefersReduced || totalItems === 0 ? false : { scale: 1.2 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-                className="text-[13px] font-medium tabular-nums inline-block"
-              >
-                {totalItems}
-              </motion.span>
-            </button>
+              Get Support
+            </Link>
           </div>
         </div>
 
@@ -284,16 +267,16 @@ export function Header() {
                 className="pf-container py-3 flex items-center gap-3"
               >
                 <Search className="w-4 h-4 text-[#64748B] shrink-0" aria-hidden="true" />
-                <label htmlFor="header-printer-search" className="sr-only">
-                  Search printer models, categories, or specifications
+                <label htmlFor="header-support-search" className="sr-only">
+                  Search support topics, printer errors, setup, or drivers
                 </label>
                 <input
-                  id="header-printer-search"
+                  id="header-support-search"
                   ref={searchInputRef}
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search printers by model, ink tank, laser, wireless..."
+                  placeholder="Search support topics: offline, Wi-Fi, driver, scanner, paper jam..."
                   className="flex-1 bg-transparent text-[14px] text-[#18232D] placeholder:text-[#64748B] focus:outline-none py-1.5"
                 />
                 <button
@@ -339,7 +322,7 @@ export function Header() {
             >
               <div>
                 <div className="h-16 px-5 border-b border-[#E2E6E9] flex items-center justify-between">
-                  <span className="font-[family-name:var(--font-manrope)] text-[17px] font-semibold text-[#18232D]">
+                  <span className="font-[family-name:var(--font-manrope)] text-[18px] font-bold tracking-[-0.025em] text-[#18232D]">
                     {siteConfig.brandName}
                   </span>
                   <button
@@ -365,44 +348,32 @@ export function Header() {
                     Home
                   </Link>
                   <Link
-                    href="/shop"
+                    href="/services"
                     onClick={() => setMobileMenuPath(null)}
                     className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
                   >
-                    All Printers
+                    Services
                   </Link>
-
-                  <div className="py-3 border-b border-[#E2E6E9]/60">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#64748B] mb-2">
-                      Categories
-                    </p>
-                    <div className="space-y-1 pl-2">
-                      {categories.map((cat) => (
-                        <Link
-                          key={cat.slug}
-                          href={`/shop/category/${cat.slug}`}
-                          onClick={() => setMobileMenuPath(null)}
-                          className="block py-1.5 text-[14px] text-[#18232D] hover:text-[#315D7D]"
-                        >
-                          {cat.name}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-
+                  <Link
+                    href="/troubleshooting"
+                    onClick={() => setMobileMenuPath(null)}
+                    className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
+                  >
+                    Troubleshooting
+                  </Link>
+                  <Link
+                    href="/printer-setup"
+                    onClick={() => setMobileMenuPath(null)}
+                    className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
+                  >
+                    Printer Setup
+                  </Link>
                   <Link
                     href="/about"
                     onClick={() => setMobileMenuPath(null)}
                     className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
                   >
                     About Us
-                  </Link>
-                  <Link
-                    href="/contact"
-                    onClick={() => setMobileMenuPath(null)}
-                    className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
-                  >
-                    Contact
                   </Link>
                   <Link
                     href="/faq"
@@ -412,18 +383,26 @@ export function Header() {
                     FAQ
                   </Link>
                   <Link
-                    href="/cart"
+                    href="/contact"
                     onClick={() => setMobileMenuPath(null)}
-                    className="block py-2.5 text-[15px] font-medium text-[#315D7D]"
+                    className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
                   >
-                    Shopping Cart ({totalItems})
+                    Contact
+                  </Link>
+                  <Link
+                    href="/support-request"
+                    onClick={() => setMobileMenuPath(null)}
+                    className="block py-2.5 text-[15px] font-semibold text-[#315D7D]"
+                  >
+                    Get Support
                   </Link>
                 </nav>
               </div>
 
               <div className="p-5 bg-[#F8F9F7] border-t border-[#E2E6E9]">
+                <TollFreeContact variant="menu" className="mb-3" />
                 <p className="text-[12px] text-[#64748B] leading-relaxed">
-                  {siteConfig.demoNotice}
+                  {siteConfig.independentDisclosure}
                 </p>
               </div>
             </motion.div>

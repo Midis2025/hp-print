@@ -2,45 +2,55 @@ import { siteConfig } from "@/config/site";
 import type { PolicyDocument } from "@/types";
 
 const draftBanner =
-  "DRAFT DEMONSTRATION DOCUMENT: This policy contains placeholder wording prepared for frontend layout review. It requires formal client and legal counsel approval prior to live commercial launch and makes no legal compliance representation.";
+  "DRAFT DEMONSTRATION DOCUMENT: This policy contains placeholder wording for an independent printer technical support service. It requires formal client and legal counsel approval prior to public launch and makes no legal compliance representation.";
 
 export const policies: Record<string, PolicyDocument> = {
   "privacy-policy": {
     slug: "privacy-policy",
     title: "Privacy Policy",
     subtitle:
-      "Placeholder policy outlining how personal contact and storefront data would be governed once live operations begin.",
+      "Draft policy explaining how support request details, contact enquiries, and browser consent preferences are handled.",
     lastUpdated: siteConfig.company.policyLastUpdated,
     draftNotice: draftBanner,
     sections: [
       {
         id: "overview",
-        heading: "1. Demonstration Scope & Entity Information",
+        heading: "1. Independent Platform & Demonstration Scope",
         paragraphs: [
-          `This website operates as a frontend demonstration storefront for ${siteConfig.brandName} (${siteConfig.company.legalName}), governed under placeholder jurisdiction: ${siteConfig.company.jurisdiction}.`,
-          "During the demonstration phase, no real payment processing, backend customer accounts, or persistent server-side personal data storage are active.",
+          `${siteConfig.brandName} (${siteConfig.company.legalName}) operates as an independent printer technical support platform (${siteConfig.independentDisclosure}).`,
+          "During the current demonstration phase, no backend ticketing system, CRM, email server, or payment processor is connected.",
         ],
       },
       {
-        id: "information-collected",
-        heading: "2. Information You Provide in Forms",
+        id: "enquiry-information",
+        heading: "2. Support Enquiry & Contact Information",
         paragraphs: [
-          "Fields presented in the Contact Enquiry form and Demonstration Checkout interface validate formatting locally in your browser. Submitted details are not transmitted to an external CRM, email server, or payment processor during this demo phase.",
-          "Upon production deployment, this section should be updated with exact data collection categories, lawful processing bases, and retention schedules approved by legal counsel.",
+          "The Support Request and Contact forms ask for basic contact details (full name, email address, optional phone number), printer model context (manufacturer, optional model, operating system, connection type), and a description of the printing issue.",
+          "Forms explicitly do NOT ask for computer passwords, Wi-Fi passwords, remote access credentials, OTPs, or financial card numbers. During this demo phase, submitted inputs are validated locally in your browser and discarded without server transmission.",
         ],
       },
       {
-        id: "local-storage",
-        heading: "3. Local Browser Storage",
+        id: "purpose-retention-sharing",
+        heading: "3. Purpose, Retention & Data Sharing (Placeholder)",
         paragraphs: [
-          "To preserve your demonstration shopping cart and your cookie consent choices across page refreshes, Printform stores minimal state locally inside your browser (localStorage). You may clear this data at any time through browser settings or the Manage Cookie Preferences dialog.",
+          "Upon production launch with client-approved backend systems, support enquiry information should be used solely to review technical support requests and respond via the visitor's preferred contact method.",
+          "Exact data retention periods, third-party ticketing processors, and regional data-sharing disclosures must be completed and verified by legal counsel prior to launch under the governing jurisdiction: " +
+            siteConfig.company.jurisdiction +
+            ".",
+        ],
+      },
+      {
+        id: "privacy-rights",
+        heading: "4. User Privacy Rights & Consent Controls",
+        paragraphs: [
+          "Only strictly necessary local storage is active by default to preserve your cookie consent preferences. Optional analytics, preference, and marketing categories remain disabled unless explicitly enabled through the cookie banner or footer preferences link.",
         ],
       },
       {
         id: "contact",
-        heading: "4. Privacy Contact Placeholder",
+        heading: "5. Privacy Contact Placeholder",
         paragraphs: [
-          `Placeholder privacy inquiries may be directed to ${siteConfig.contact.email} or by mail to ${siteConfig.contact.address}.`,
+          `Placeholder privacy inquiries may be addressed to ${siteConfig.contact.email}.`,
         ],
       },
     ],
@@ -49,32 +59,32 @@ export const policies: Record<string, PolicyDocument> = {
     slug: "cookie-policy",
     title: "Cookie Policy",
     subtitle:
-      "Draft documentation detailing strictly necessary browser storage and optional preference categories.",
+      "Draft documentation explaining strictly necessary browser storage and optional cookie categories.",
     lastUpdated: siteConfig.company.policyLastUpdated,
     draftNotice: draftBanner,
     sections: [
       {
         id: "what-are-cookies",
-        heading: "1. What Cookies & Storage We Use",
+        heading: "1. Browser Storage & Cookies",
         paragraphs: [
-          "Modern storefronts rely on small browser storage entries and cookies to remember shopping cart items and interface preferences. Printform separates storage into Strictly Necessary, Preferences, Analytics, and Marketing categories.",
+          `${siteConfig.brandName} separates browser storage into Strictly Necessary, Preferences, Analytics, and Marketing categories. No optional tracking scripts are loaded during this demonstration phase.`,
         ],
       },
       {
         id: "categories",
         heading: "2. Cookie Categories",
         paragraphs: [
-          "Strictly Necessary: Always active to retain shopping cart items and record your consent state. No personal tracking identifiers are stored.",
-          "Preferences (Disabled by default): Reserved for future UI personalization such as currency or regional store selection.",
-          "Analytics (Disabled by default): Reserved for future aggregated traffic measurement once approved and connected.",
-          "Marketing (Disabled by default): Reserved for future promotional attribution if explicitly enabled by the client and consented to by the visitor.",
+          "Strictly Necessary: Always active solely to remember your cookie consent selection.",
+          "Preferences (Disabled by default): Reserved for future UI preferences such as preferred operating system filter defaults.",
+          "Analytics (Disabled by default): Reserved for future aggregated traffic and guide helpfulness metrics if connected after client approval.",
+          "Marketing (Disabled by default): Reserved for future campaign attribution only if explicitly enabled and consented to.",
         ],
       },
       {
         id: "managing-consent",
-        heading: "3. Managing or Withdrawing Consent",
+        heading: "3. Updating or Withdrawing Consent",
         paragraphs: [
-          "No optional analytics or marketing scripts are loaded during this demonstration phase. You can adjust or withdraw consent at any time using the 'Manage Cookie Preferences' button in the site footer.",
+          "You may accept, reject non-essential storage, or adjust individual categories at any time using the 'Manage Cookie Preferences' button in the site footer.",
         ],
       },
     ],
@@ -83,91 +93,71 @@ export const policies: Record<string, PolicyDocument> = {
     slug: "terms-and-conditions",
     title: "Terms & Conditions",
     subtitle:
-      "Draft commercial terms governing storefront usage, demonstration pricing, and hardware specifications.",
+      "Draft terms governing use of HP-Print troubleshooting guides, support requests, and independent service scope.",
     lastUpdated: siteConfig.company.policyLastUpdated,
     draftNotice: draftBanner,
     sections: [
+      {
+        id: "independent-status",
+        heading: "1. Independent Provider Status",
+        paragraphs: [
+          siteConfig.independentDisclosure,
+          "Any references to printer manufacturers, operating systems, or connection standards are purely descriptive for compatibility and troubleshooting guidance.",
+        ],
+      },
+      {
+        id: "scope-of-support",
+        heading: "2. Scope of General Troubleshooting Information",
+        paragraphs: [
+          "Setup guides, troubleshooting steps, and service descriptions on this website provide general educational and technical guidance. Exact menu names, button sequences, and hardware capabilities depend on your specific printer model, firmware, and operating system.",
+          "Users remain responsible for backing up important files, verifying physical safety (such as unplugging power before clearing internal paper jams), and obtaining executable drivers exclusively from official manufacturer websites.",
+        ],
+      },
+      {
+        id: "warranty-limitations",
+        heading: "3. Service & Manufacturer Warranty Limitations",
+        paragraphs: [
+          `${siteConfig.brandName} does not provide official manufacturer warranty repairs, hardware replacement coverage, or guaranteed fault resolution. Hardware defects or active manufacturer warranty claims should be directed to the original manufacturer or authorized service center.`,
+        ],
+      },
       {
         id: "demo-status",
-        heading: "1. Demonstration Storefront Notice",
+        heading: "4. Demonstration Status & Jurisdiction Placeholder",
         paragraphs: [
-          `All product models, prices (listed in ${siteConfig.currency} as temporary placeholders), and availability indicators shown on ${siteConfig.brandName} are fictional demonstration assets. Completing the demonstration checkout does not form a binding contract, charge any payment method, or dispatch physical goods.`,
-        ],
-      },
-      {
-        id: "specifications",
-        heading: "2. Product Specifications & Imagery",
-        paragraphs: [
-          "Hardware specifications, print speeds, dimensions, and photographs presented during this phase are temporary placeholders intended to validate layout and user journeys prior to final manufacturer or client catalog ingestion.",
-        ],
-      },
-      {
-        id: "governing-law",
-        heading: "3. Governing Jurisdiction (Placeholder)",
-        paragraphs: [
-          `Pending final client legal review, these draft terms reference ${siteConfig.company.jurisdiction} as a configurable jurisdiction placeholder.`,
+          `This website is a demonstration platform pending final client review (${siteConfig.company.jurisdiction}). No live paid services or binding support contracts are formed during this phase.`,
         ],
       },
     ],
   },
-  "shipping-policy": {
-    slug: "shipping-policy",
-    title: "Shipping Policy",
+  "service-disclaimer": {
+    slug: "service-disclaimer",
+    title: "Service Disclaimer",
     subtitle:
-      "Placeholder fulfillment timelines, protective hardware packaging standards, and delivery regions.",
+      "Important disclosures regarding independent printer support, manufacturer trademarks, drivers, and demonstration status.",
     lastUpdated: siteConfig.company.policyLastUpdated,
     draftNotice: draftBanner,
     sections: [
       {
-        id: "delivery-timelines",
-        heading: "1. Estimated Transit Windows (Placeholder)",
+        id: "non-affiliation",
+        heading: "1. Non-Affiliation Disclosure",
         paragraphs: [
-          `${siteConfig.company.shippingSummary} Exact dispatch cutoffs, express carrier options, and regional shipping tiers remain configurable until carrier contracts are connected.`,
+          siteConfig.independentDisclosure,
+          "Brand, model, or operating system names mentioned by users or in setup guides belong to their respective owners and are referenced strictly for identification and compatibility context.",
         ],
       },
       {
-        id: "packaging",
-        heading: "2. Hardware Packaging & Inspection",
+        id: "software-and-drivers",
+        heading: "2. Driver Downloads & Software Safety",
         paragraphs: [
-          "Printers contain calibrated optical scanners, print heads, and paper feed assemblies. Production fulfillment should utilize double-walled protective cartons and tamper-evident seals. Customers are advised in final policy wording to inspect outer packaging upon receipt.",
+          `${siteConfig.brandName} does not host, mirror, or distribute executable printer drivers, firmware installers, or third-party repair utilities. Where driver installation is needed, guides direct users to official manufacturer support portals.`,
         ],
       },
       {
-        id: "demo-exclusion",
-        heading: "3. Demonstration Exclusion",
+        id: "no-guarantees",
+        heading: "3. No Automated Diagnostics or Resolution Guarantees",
         paragraphs: [
-          "No physical shipments are generated from orders submitted through the demonstration checkout page.",
-        ],
-      },
-    ],
-  },
-  "return-policy": {
-    slug: "return-policy",
-    title: "Return & Refund Policy",
-    subtitle:
-      "Draft hardware return window, inspection criteria, and refund procedure for client review.",
-    lastUpdated: siteConfig.company.policyLastUpdated,
-    draftNotice: draftBanner,
-    sections: [
-      {
-        id: "return-window",
-        heading: "1. Return Eligibility Window (Placeholder)",
-        paragraphs: [
-          `Under this placeholder policy, eligible hardware orders carry a ${siteConfig.company.returnWindowDays}-day return window from the date of delivery, provided the client approves these terms prior to launch.`,
-        ],
-      },
-      {
-        id: "condition",
-        heading: "2. Hardware Condition & Consumables",
-        paragraphs: [
-          "Returned printers should include original packaging inserts, power cables, and starter consumables. Specific restocking or opened-ink-seal terms must be confirmed by the client's commercial operations team before production launch.",
-        ],
-      },
-      {
-        id: "support-contact",
-        heading: "3. Initiating a Return (Placeholder)",
-        paragraphs: [
-          `In production, return authorization requests would be routed through ${siteConfig.contact.supportEmail} or the Contact & Enquiry page.`,
+          "This website does not scan your computer, detect hardware faults on your device, or guarantee that software troubleshooting can fix physical hardware wear or component failure.",
+          "Support requests submitted during this demonstration phase validate locally and are not routed to a live support queue.",
         ],
       },
     ],

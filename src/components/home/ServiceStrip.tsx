@@ -1,32 +1,32 @@
-import { HelpCircle, Truck, ShieldCheck, Headphones } from "lucide-react";
+import { Settings, Wifi, Wrench, ClipboardList } from "lucide-react";
 
 const serviceItems = [
   {
-    icon: HelpCircle,
-    title: "Product Assistance",
-    description: "Clear specification comparisons to match output volume and desk space.",
+    icon: Settings,
+    title: "Printer Setup Assistance",
+    description: "Structured preparation, USB pairing, and first-page configuration steps.",
   },
   {
-    icon: Truck,
-    title: "Delivery Information",
-    description: "Placeholder 2–5 business day dispatch model with protective carton transit.",
+    icon: Wifi,
+    title: "Wireless Connectivity",
+    description: "Guidance for 2.4 GHz / 5 GHz Wi-Fi joins, router changes, and discovery.",
   },
   {
-    icon: ShieldCheck,
-    title: "Demonstration Checkout",
-    description: "Safe storefront preview with no live card collection or payment processing.",
+    icon: Wrench,
+    title: "Troubleshooting Guidance",
+    description: "Practical checks for offline queues, stalled print jobs, and paper feeds.",
   },
   {
-    icon: Headphones,
-    title: "Customer Support",
-    description: "Structured enquiry routing for pre-purchase guidance and office sizing.",
+    icon: ClipboardList,
+    title: "Technical Support Requests",
+    description: "Submit your printer model, OS, and issue details for structured review.",
   },
 ];
 
 export function ServiceStrip() {
   return (
     <section
-      aria-label="Storefront service information"
+      aria-label="Technical support highlights"
       className="bg-white border-b border-[#E2E6E9]"
     >
       <div className="pf-container py-8 md:py-10">

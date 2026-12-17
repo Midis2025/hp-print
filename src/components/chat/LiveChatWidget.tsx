@@ -2,16 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, RotateCcw, SendHorizontal, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { products } from "@/data/products";
-import { categories } from "@/data/categories";
+import { services } from "@/data/services";
 import { faqs } from "@/data/faqs";
 import { useConsentStore } from "@/store/consentStore";
 import { useHydrated } from "@/hooks/useHydrated";
-import { formatPrice } from "@/lib/format";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { ChatLogoIcon } from "@/components/chat/ChatLogoIcon";
 
@@ -37,162 +34,133 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: "welcome-1",
     sender: "assistant",
-    text: "Hi there. Looking for a printer for home, studio, or office use? Tell me what you print most often, or pick a topic below.",
+    text: "Hi there. Need help with printer setup, Wi-Fi connectivity, offline errors, or drivers? Ask a question or choose a topic below.",
     links: [
-      { label: "Browse all printers", href: "/shop" },
-      { label: "Send a product enquiry", href: "/contact" },
+      { label: "Browse support services", href: "/services" },
+      { label: "Submit a support request", href: "/support-request" },
     ],
   },
 ];
 
 const QUICK_PROMPTS = [
-  "Help me choose a printer",
-  "Inkjet vs. laser",
-  "Ink tank models",
-  "Shipping & returns",
+  "Printer showing offline",
+  "Wi-Fi setup help",
+  "Driver installation",
+  "Scanner not working",
 ];
 
 function buildReply(rawInput: string): ChatMessage {
   const q = rawInput.trim().toLowerCase();
   const id = nextMessageId("bot");
 
-  const matchedProduct = products.find(
-    (p) =>
-      q.includes(p.modelNumber.toLowerCase()) ||
-      q.includes(p.id.toLowerCase()) ||
-      q.includes(p.name.toLowerCase())
-  );
-  if (matchedProduct) {
-    return {
-      id,
-      sender: "assistant",
-      text: `${matchedProduct.name} (${matchedProduct.modelNumber}) uses ${matchedProduct.printTechnology} at ${formatPrice(matchedProduct.price)} (demo pricing) — ${matchedProduct.printSpeed}, ${matchedProduct.duplexSupport ? "automatic duplex" : "single-sided"}, with ${matchedProduct.connectivity.slice(0, 2).join(" and ")}.`,
-      links: [
-        { label: `View ${matchedProduct.name}`, href: `/product/${matchedProduct.slug}` },
-        {
-          label: "Enquire about this model",
-          href: `/contact?product=${encodeURIComponent(matchedProduct.slug)}`,
-        },
-      ],
-    };
-  }
-
-  if (q.includes("ink tank") || q.includes("tank") || q.includes("high volume") || q.includes("refill")) {
-    const cat = categories.find((c) => c.slug === "ink-tank-printers");
-    const tankModels = products.filter((p) => p.category === "ink-tank-printers");
-    return {
-      id,
-      sender: "assistant",
-      text: `${cat?.editorialIntro ?? "Ink tank printers use refillable reservoirs for sustained volume."} Models start at ${formatPrice(Math.min(...tankModels.map((m) => m.price)))} (demo).`,
-      links: [
-        { label: "Ink Tank Printers", href: "/shop/category/ink-tank-printers" },
-        ...tankModels.slice(0, 2).map((m) => ({
-          label: m.name,
-          href: `/product/${m.slug}`,
-        })),
-      ],
-    };
-  }
-
-  if (q.includes("laser") || q.includes("toner") || q.includes("monochrome") || q.includes("office")) {
-    const laserModels = products.filter((p) => p.category === "laser-printers");
-    return {
-      id,
-      sender: "assistant",
-      text: `Laser models deliver fast, crisp text (26–40 ppm) with dry toner that won't dry out between jobs. Options include ${laserModels.map((m) => m.name).join(", ")}.`,
-      links: [{ label: "Laser Printers", href: "/shop/category/laser-printers" }],
-    };
-  }
-
-  if (q.includes("all-in-one") || q.includes("scan") || q.includes("copy") || q.includes("adf") || q.includes("multifunction")) {
-    return {
-      id,
-      sender: "assistant",
-      text: "Our All-in-One series combines printing, flatbed scanning, and copying—with 50-sheet automatic document feeders on the M480 and M690.",
-      links: [
-        { label: "All-in-One Printers", href: "/shop/category/all-in-one-printers" },
-        { label: "Filter multifunction models", href: "/shop?multifunction=1" },
-      ],
-    };
-  }
-
-  if (q.includes("inkjet") && !q.includes("laser")) {
-    return {
-      id,
-      sender: "assistant",
-      text: "Inkjet printers are compact, color-accurate units suited for home offices, photo media, and wide-format layouts up to A3+.",
-      links: [{ label: "Inkjet Printers", href: "/shop/category/inkjet-printers" }],
-    };
-  }
-
-  if (q.includes("vs") || q.includes("difference") || q.includes("compare")) {
-    const techFaq = faqs.find((f) => f.id === "faq-inkjet-vs-laser");
+  if (q.includes("offline") || q.includes("not responding")) {
+    const svc = services.find((s) => s.slug === "printer-offline-issues");
     return {
       id,
       sender: "assistant",
       text:
-        techFaq?.answer ??
-        "Inkjet systems excel at color gradients and photos, while laser printers fuse dry toner for faster crisp text and idle reliability.",
+        svc?.shortDescription ??
+        "Check power, confirm 'Use Printer Offline' is unchecked in your print queue, and verify your printer shares the same Wi-Fi network.",
       links: [
-        { label: "Read full FAQ", href: "/faq" },
-        { label: "Compare all printers", href: "/shop" },
+        { label: "Printer Offline Guide", href: "/troubleshooting/printer-offline" },
+        { label: "Request Offline Support", href: "/support-request?issue=printer-offline-issues" },
       ],
     };
   }
 
-  if (q.includes("choose") || q.includes("help") || q.includes("recommend") || q.includes("which")) {
+  if (q.includes("wifi") || q.includes("wi-fi") || q.includes("wireless") || q.includes("connect")) {
     return {
       id,
       sender: "assistant",
-      text: "For occasional home color documents, look at the C140 Inkjet ($149 demo). For fast monochrome office text, choose the L210 Laser ($199 demo). For frequent color volume, the T300 Ink Tank ($239 demo) keeps refills simple.",
+      text: "Ensure your computer and printer share the exact same Wi-Fi network (avoid guest SSIDs), check 2.4 GHz compatibility, and print a network status sheet from the printer panel.",
       links: [
-        { label: "Open buying guide", href: "/#buying-assistance" },
-        { label: "Browse full catalogue", href: "/shop" },
+        { label: "Wireless Printer Setup", href: "/services/wireless-printer-setup" },
+        { label: "Wi-Fi Troubleshooting Guide", href: "/troubleshooting/wifi-connection-failures" },
       ],
     };
   }
 
-  if (q.includes("ship") || q.includes("deliver") || q.includes("return") || q.includes("refund")) {
+  if (q.includes("driver") || q.includes("software") || q.includes("install") || q.includes("setup")) {
     return {
       id,
       sender: "assistant",
-      text: `Placeholder demo policies: ${siteConfig.company.shippingSummary} Eligible hardware carries a placeholder ${siteConfig.company.returnWindowDays}-day return window.`,
+      text: "Verify your exact OS version and download official drivers directly from your printer manufacturer's website. Remove stale duplicate queues before reinstalling.",
       links: [
-        { label: "Shipping Policy (Draft)", href: "/shipping-policy" },
-        { label: "Return Policy (Draft)", href: "/return-policy" },
+        { label: "Printer Setup Guide", href: "/printer-setup" },
+        { label: "Driver Installation Support", href: "/services/driver-installation" },
       ],
     };
   }
 
-  if (q.includes("wireless") || q.includes("wifi") || q.includes("wi-fi") || q.includes("duplex") || q.includes("a3")) {
+  if (q.includes("scan") || q.includes("adf") || q.includes("multifunction")) {
     return {
       id,
       sender: "assistant",
-      text: "All 12 demonstration models include wireless connectivity, and 11 support automatic two-sided printing. For wide A3+ sheets, check the Printform C320 Wide Format.",
+      text: "Test scanning with Windows Scan or macOS Image Capture to isolate software issues, and confirm the full manufacturer scan package is installed if Scan-to-Computer is missing.",
       links: [
-        { label: "Filter duplex printers", href: "/shop?duplex=1" },
-        { label: "Printform C320 Wide Format", href: "/product/printform-c320-wide-format" },
+        { label: "Scanner Configuration", href: "/services/scanner-configuration" },
+        { label: "Scanner Errors Guide", href: "/troubleshooting/scanner-errors" },
       ],
     };
   }
 
-  if (q.includes("contact") || q.includes("human") || q.includes("agent") || q.includes("email") || q.includes("phone")) {
+  if (q.includes("jam") || q.includes("paper") || q.includes("feed")) {
     return {
       id,
       sender: "assistant",
-      text: `Live agent messaging isn't connected in this frontend demo. You can preview a hardware enquiry on our Contact page or reach ${siteConfig.contact.email}.`,
-      links: [{ label: "Open Contact Page", href: "/contact" }],
+      text: "Unplug the printer before opening rear doors, pull jammed sheets gently in the feed direction, fan fresh paper, and align the side tray guides cleanly.",
+      links: [
+        { label: "Paper Jams Guide", href: "/troubleshooting/paper-jams" },
+        { label: "General Troubleshooting", href: "/services/general-troubleshooting" },
+      ],
+    };
+  }
+
+  if (q.includes("quality") || q.includes("streak") || q.includes("faded") || q.includes("smudge") || q.includes("color")) {
+    return {
+      id,
+      sender: "assistant",
+      text: "Print a Nozzle Check or Diagnostic page from the printer menu, verify ink or toner levels, and run one Printhead Cleaning or Alignment cycle if lines appear uneven.",
+      links: [
+        { label: "Print Quality Issues", href: "/services/print-quality-issues" },
+        { label: "Poor Print Quality Guide", href: "/troubleshooting/poor-print-quality" },
+      ],
+    };
+  }
+
+  if (q.includes("official") || q.includes("hp") || q.includes("affiliated") || q.includes("warranty")) {
+    const faq = faqs.find((f) => f.id === "faq-independent");
+    return {
+      id,
+      sender: "assistant",
+      text: faq?.answer ?? siteConfig.independentDisclosure,
+      links: [
+        { label: "About HP-Print", href: "/about" },
+        { label: "Service Disclaimer", href: "/service-disclaimer" },
+      ],
+    };
+  }
+
+  if (q.includes("contact") || q.includes("request") || q.includes("human") || q.includes("support")) {
+    return {
+      id,
+      sender: "assistant",
+      text: "You can submit a detailed support request with your printer manufacturer, model, OS, and connection type, or send a general enquiry through our Contact page.",
+      links: [
+        { label: "Submit Support Request", href: "/support-request" },
+        { label: "Contact HP-Print", href: "/contact" },
+      ],
     };
   }
 
   return {
     id,
     sender: "assistant",
-    text: "I can help compare our 12 printer models, explain inkjet vs. laser specs, or point you to draft shipping and return policies.",
+    text: "I can point you to setup instructions, Wi-Fi and driver troubleshooting guides, or our support request form.",
     links: [
-      { label: "Browse all printers", href: "/shop" },
-      { label: "View FAQs", href: "/faq" },
-      { label: "Contact enquiry", href: "/contact" },
+      { label: "Troubleshooting Guides", href: "/troubleshooting" },
+      { label: "Printer Setup Guide", href: "/printer-setup" },
+      { label: "Submit Support Request", href: "/support-request" },
     ],
   };
 }
@@ -290,44 +258,35 @@ export function LiveChatWidget() {
     <div
       className={
         isMobileCookieVisible
-          ? "fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 hidden md:flex flex-col items-end"
-          : "fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end"
+          ? "fixed bottom-[calc(1rem+var(--mobile-call-bar-offset,0px))] right-4 md:bottom-6 md:right-6 z-40 hidden md:flex flex-col items-end"
+          : "fixed bottom-[calc(1rem+var(--mobile-call-bar-offset,0px))] right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end"
       }
     >
       <AnimatePresence>
         {isOpen && (
           <motion.section
-            id="printform-live-chat-panel"
+            id="hp-print-support-chat-panel"
             role="dialog"
-            aria-label="Printform Support"
+            aria-label="HP-Print Support Guide"
             initial={prefersReduced ? false : { opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.26, ease: EASE_OUT_EXPO }}
             className="mb-3 w-[calc(100vw-2rem)] sm:w-[368px] bg-white border border-[#E2E6E9] rounded-[12px] shadow-[0_16px_44px_rgba(24,35,45,0.14)] overflow-hidden flex flex-col max-h-[min(520px,calc(100vh-7rem))]"
           >
-            {/* Clean Light Retail Header */}
+            {/* Clean White Retail Header with Neutral HP-Print Wordmark */}
             <div className="bg-white px-4 py-3.5 border-b border-[#E2E6E9] flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <Image
-                  src="/images/brand/printform-logo.svg"
-                  alt=""
-                  width={26}
-                  height={26}
-                  className="shrink-0"
-                />
-                <div className="min-w-0">
-                  <h2 className="font-[family-name:var(--font-manrope)] text-[14.5px] font-semibold tracking-[-0.01em] text-[#18232D] truncate">
-                    {siteConfig.brandName} Support
-                  </h2>
-                  <p className="text-[11.5px] text-[#64748B] flex items-center gap-1.5 truncate">
-                    <span
-                      className="w-1.5 h-1.5 rounded-full bg-[#315D7D] shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>Product &amp; order guide · Demo</span>
-                  </p>
-                </div>
+              <div className="min-w-0">
+                <h2 className="font-[family-name:var(--font-manrope)] text-[14.5px] font-semibold tracking-[-0.015em] text-[#18232D] truncate">
+                  {siteConfig.brandName} Support
+                </h2>
+                <p className="text-[11.5px] text-[#64748B] flex items-center gap-1.5 truncate">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-[#315D7D] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>Independent troubleshooting guide · Demo</span>
+                </p>
               </div>
 
               <div className="flex items-center gap-0.5 shrink-0">
@@ -385,7 +344,6 @@ export function LiveChatWidget() {
                 </div>
               ))}
 
-              {/* Inline Quick Prompts on Fresh Thread */}
               {messages.length === 1 && (
                 <div className="pt-1 flex flex-wrap gap-1.5">
                   {QUICK_PROMPTS.map((prompt) => (
@@ -408,7 +366,7 @@ export function LiveChatWidget() {
             <form onSubmit={handleSubmit} className="p-3 bg-white border-t border-[#E2E6E9]">
               <div className="flex items-center gap-2 bg-[#F4F6F8] border border-[#E2E6E9] rounded-[8px] pl-3 pr-1.5 py-1 transition-[border-color,background-color] duration-[180ms] focus-within:bg-white focus-within:border-[#315D7D]">
                 <label htmlFor="live-chat-input" className="sr-only">
-                  Ask a question about Printform printers
+                  Ask a printer support question
                 </label>
                 <input
                   id="live-chat-input"
@@ -416,7 +374,7 @@ export function LiveChatWidget() {
                   type="text"
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
-                  placeholder="Write a message..."
+                  placeholder="Describe your printer issue..."
                   className="flex-1 h-8 bg-transparent text-[13.5px] text-[#18232D] placeholder:text-[#64748B] focus:outline-none"
                 />
                 <button
@@ -433,21 +391,17 @@ export function LiveChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* Clean Circular Retail Support Launcher */}
+      {/* Circular Support Launcher */}
       <button
         ref={launcherRef}
         type="button"
         onClick={isOpen ? handleClose : handleOpen}
         aria-expanded={isOpen}
-        aria-controls="printform-live-chat-panel"
-        aria-label={isOpen ? "Close support chat" : "Open Printform support chat"}
+        aria-controls="hp-print-support-chat-panel"
+        aria-label={isOpen ? "Close support chat" : "Open HP-Print support chat"}
         className="w-13 h-13 rounded-full bg-[#18232D] hover:bg-[#253341] text-white shadow-[0_8px_24px_rgba(24,35,45,0.22)] inline-flex items-center justify-center transition-[background-color,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.95] cursor-pointer"
       >
-        {isOpen ? (
-          <X className="w-5 h-5" />
-        ) : (
-          <ChatLogoIcon className="w-6 h-6" />
-        )}
+        {isOpen ? <X className="w-5 h-5" /> : <ChatLogoIcon className="w-6 h-6" />}
       </button>
     </div>
   );

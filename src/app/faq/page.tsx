@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Answers covering printer selection, wireless connectivity, inkjet vs laser differences, and draft demonstration policies.",
+    "Answers to common printer support questions: offline printers, Wi-Fi setup, driver installation, paper feed problems, scanning and how to request independent support.",
 };
 
 export default function FaqPage() {
@@ -22,8 +22,8 @@ export default function FaqPage() {
           </p>
           <h1 className="pf-page-title text-[#18232D]">Frequently Asked Questions</h1>
           <p className="mt-3 text-[15.5px] text-[#64748B] leading-relaxed">
-            Guidance for choosing Printform hardware along with temporary demonstration policies
-            subject to final client confirmation.
+            Short answers to common printer problems. Steps vary by printer model and operating
+            system, so check your manufacturer&apos;s official documentation for exact instructions.
           </p>
         </div>
 
@@ -35,14 +35,22 @@ export default function FaqPage() {
           <aside className="lg:col-span-4 space-y-4">
             <div className="bg-white border border-[#E2E6E9] rounded-[4px] p-6">
               <h2 className="font-[family-name:var(--font-manrope)] text-[18px] font-semibold text-[#18232D]">
-                Still deciding on a model?
+                Still need help with your printer?
               </h2>
               <p className="mt-2 text-[14px] text-[#64748B] leading-relaxed">
-                Send a product-specific or general enquiry to test our pre-purchase guidance flow.
+                Describe the problem in a support request, or browse the troubleshooting guides first.
               </p>
               <div className="mt-5">
-                <ButtonLink href="/contact" variant="primary" size="md" className="w-full">
-                  Ask a Question
+                <ButtonLink href="/support-request" variant="primary" size="md" className="w-full">
+                  Request Support
+                </ButtonLink>
+                <ButtonLink
+                  href="/troubleshooting"
+                  variant="secondary"
+                  size="md"
+                  className="w-full mt-3"
+                >
+                  Troubleshooting Guides
                 </ButtonLink>
               </div>
             </div>

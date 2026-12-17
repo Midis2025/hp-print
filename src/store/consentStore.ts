@@ -69,7 +69,7 @@ export const useConsentStore = create<ConsentState>()(
       closeModal: () => set({ isModalOpen: false }),
     }),
     {
-      name: "printform-cookie-consent-v1",
+      name: "hp-print-cookie-consent-v1",
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         hasResponded: state.hasResponded,

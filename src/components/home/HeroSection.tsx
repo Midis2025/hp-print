@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
+import { CallSupportButton } from "@/components/support/CallSupportButton";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 
 export function HeroSection() {
@@ -22,7 +24,7 @@ export function HeroSection() {
               transition={{ duration: 0.45, delay: 0.04, ease: EASE_OUT_EXPO }}
               className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#315D7D] mb-4"
             >
-              Printform Hardware Series
+              INDEPENDENT PRINTER TECHNICAL SUPPORT
             </motion.p>
 
             <h1 className="pf-hero-title text-[#18232D]">
@@ -33,7 +35,7 @@ export function HeroSection() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.62, delay: 0.12, ease: EASE_OUT_EXPO }}
                 >
-                  Better printing.
+                  Printer Problems?
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
@@ -43,7 +45,7 @@ export function HeroSection() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.62, delay: 0.22, ease: EASE_OUT_EXPO }}
                 >
-                  Made simple.
+                  Get Back to Printing.
                 </motion.span>
               </span>
             </h1>
@@ -54,27 +56,38 @@ export function HeroSection() {
               transition={{ duration: 0.55, delay: 0.34, ease: EASE_OUT_EXPO }}
               className="mt-5 text-[16px] sm:text-[17px] text-[#64748B] leading-relaxed max-w-lg"
             >
-              Quiet, thoughtfully engineered inkjet, laser, ink tank, and multifunction printers
-              designed to sit naturally inside modern home offices and structured workspaces.
+              Get practical assistance with printer setup, wireless connectivity, driver
+              installation and everyday printing problems. Explore troubleshooting guidance or submit
+              a technical support request.
             </motion.p>
 
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.44, ease: EASE_OUT_EXPO }}
-              className="mt-8 flex flex-wrap items-center gap-5"
+              className="mt-8 space-y-4"
             >
-              <ButtonLink href="/shop" variant="primary" size="lg" className="group">
-                <span>Explore Printers</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" />
-              </ButtonLink>
+              <div className="flex flex-wrap items-center gap-5">
+                <ButtonLink href="/support-request" variant="primary" size="lg" className="group">
+                  <span>Get Technical Support</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" />
+                </ButtonLink>
 
-              <Link
-                href="#buying-assistance"
-                className="inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#18232D] hover:text-[#315D7D] underline underline-offset-4 decoration-[#CBD5E1] hover:decoration-[#315D7D] transition-colors duration-200"
-              >
-                Find the Right Printer
-              </Link>
+                <Link
+                  href="#support-services"
+                  className="inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#18232D] hover:text-[#315D7D] underline underline-offset-4 decoration-[#CBD5E1] hover:decoration-[#315D7D] transition-colors duration-200"
+                >
+                  Explore Our Services
+                </Link>
+              </div>
+
+              <div>
+                <CallSupportButton size="md" />
+              </div>
+
+              <p className="text-[12.5px] text-[#64748B] leading-relaxed max-w-md">
+                {siteConfig.independentDisclosure}
+              </p>
             </motion.div>
           </div>
 
@@ -88,7 +101,7 @@ export function HeroSection() {
             >
               <Image
                 src="/images/hero/hero-printer.webp"
-                alt="Printform minimalist matte-white desktop all-in-one printer in studio lighting"
+                alt="Desktop multifunction printer positioned on a neutral studio surface"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 58vw"

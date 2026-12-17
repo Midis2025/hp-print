@@ -6,32 +6,38 @@ export interface NavItem {
 
 export const headerNavItems: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Shop", href: "/shop" },
-  { label: "Categories", href: "/shop", hasDropdown: true },
+  { label: "Services", href: "/services", hasDropdown: true },
+  { label: "Troubleshooting", href: "/troubleshooting" },
+  { label: "Printer Setup", href: "/printer-setup" },
   { label: "About Us", href: "/about" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const footerColumns = {
-  categories: [
-    { label: "Inkjet Printers", href: "/shop/category/inkjet-printers" },
-    { label: "Laser Printers", href: "/shop/category/laser-printers" },
-    { label: "Ink Tank Printers", href: "/shop/category/ink-tank-printers" },
-    { label: "All-in-One Printers", href: "/shop/category/all-in-one-printers" },
-    { label: "Full Catalogue", href: "/shop" },
-  ],
   company: [
-    { label: "About Printform", href: "/about" },
-    { label: "Contact & Enquiry", href: "/contact" },
-    { label: "Frequently Asked Questions", href: "/faq" },
-    { label: "Shopping Cart", href: "/cart" },
-    { label: "Demo Checkout", href: "/checkout" },
+    { label: "About HP-Print", href: "/about" },
+    { label: "Contact", href: "/contact" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Submit Support Request", href: "/support-request" },
   ],
-  policies: [
+  supportServices: [
+    { label: "Printer Setup", href: "/services/printer-installation" },
+    { label: "Wireless Connectivity", href: "/services/wireless-printer-setup" },
+    { label: "Driver Installation", href: "/services/driver-installation" },
+    { label: "Printer Troubleshooting", href: "/services/general-troubleshooting" },
+    { label: "Scanner Support", href: "/services/scanner-configuration" },
+  ],
+  commonIssues: [
+    { label: "Printer Offline", href: "/troubleshooting/printer-offline" },
+    { label: "Printer Not Printing", href: "/troubleshooting/printer-not-responding" },
+    { label: "Paper Feed Problems", href: "/troubleshooting/paper-jams" },
+    { label: "Printer Not Detected", href: "/troubleshooting/printer-not-detected" },
+  ],
+  legal: [
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Cookie Policy", href: "/cookie-policy" },
-    { label: "Terms & Conditions", href: "/terms-and-conditions" },
-    { label: "Shipping Policy", href: "/shipping-policy" },
-    { label: "Return & Refund Policy", href: "/return-policy" },
+    { label: "Terms and Conditions", href: "/terms-and-conditions" },
+    { label: "Service Disclaimer", href: "/service-disclaimer" },
   ],
 } as const;

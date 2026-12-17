@@ -11,8 +11,8 @@ export default function NotFound() {
           </p>
           <h1 className="pf-page-title text-[#18232D]">Page not found</h1>
           <p className="mt-4 text-[15.5px] text-[#64748B] leading-relaxed">
-            The printer model, category, or document URL you requested does not exist in this
-            demonstration storefront.
+            The support service, troubleshooting guide or page you requested does not exist on
+            this site.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -20,8 +20,8 @@ export default function NotFound() {
               <ArrowLeft className="w-4 h-4" />
               <span>Return Home</span>
             </ButtonLink>
-            <ButtonLink href="/shop" variant="secondary" size="md">
-              Browse Catalogue
+            <ButtonLink href="/services" variant="secondary" size="md">
+              Browse Support Services
             </ButtonLink>
           </div>
         </div>

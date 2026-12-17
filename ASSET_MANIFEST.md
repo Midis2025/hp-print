@@ -1,4 +1,6 @@
-# Printform Visual Asset Manifest
+# HP-Print Visual Asset Manifest
+
+> Note: these images were produced for the earlier "Printform" storefront concept and are reused unchanged for the HP-Print support site. File names and the fictional model names below are historical. The `public/images/brand/` logo files were removed; the site uses a text wordmark.
 
 All storefront images are stored locally in `public/images/` as optimized `.webp` files (`1200x900` 4:3 for studio product and category imagery, `1440x1080` for Hero, `1600x1000` for wide lifestyle/studio editorial scenes).
 

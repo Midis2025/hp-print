@@ -4,11 +4,11 @@ import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { CartDrawer } from "@/components/cart/CartDrawer";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { CookiePreferencesModal } from "@/components/consent/CookiePreferencesModal";
 import { LiveChatWidget } from "@/components/chat/LiveChatWidget";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { MobileCallBar } from "@/components/support/MobileCallBar";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -30,6 +30,12 @@ export const metadata: Metadata = {
     template: siteConfig.seo.titleTemplate,
   },
   description: siteConfig.seo.defaultDescription,
+  openGraph: {
+    title: siteConfig.seo.defaultTitle,
+    description: siteConfig.seo.defaultDescription,
+    type: "website",
+    siteName: siteConfig.brandName,
+  },
   robots: siteConfig.seo.allowIndexing
     ? { index: true, follow: true }
     : { index: false, follow: false },
@@ -55,7 +61,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <CartDrawer />
+          <MobileCallBar />
           <LiveChatWidget />
           <CookieBanner />
           <CookiePreferencesModal />

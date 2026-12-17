@@ -1,76 +1,85 @@
-export type CategorySlug =
-  | "inkjet-printers"
-  | "laser-printers"
-  | "ink-tank-printers"
-  | "all-in-one-printers";
+export type SupportCategorySlug =
+  | "setup-and-installation"
+  | "wireless-connectivity"
+  | "printing-errors"
+  | "driver-and-software"
+  | "scanning-issues"
+  | "print-quality"
+  | "paper-feed-issues";
 
-export type PrintTechnology =
-  | "Thermal Inkjet"
-  | "Piezoelectric Inkjet"
-  | "Monochrome Laser"
-  | "Color Laser"
-  | "Refillable Ink Tank";
-
-export type ColourCapability = "Color" | "Monochrome";
-
-export type AvailabilityStatus = "In Stock" | "Low Stock" | "Demo Preorder";
-
-export interface ProductImage {
+export interface SupportImage {
   src: string;
   alt: string;
-  angle: "front-three-quarter" | "alternative-angle" | "detail";
+  label: string;
 }
 
-export interface Product {
+export interface SupportFaq {
+  question: string;
+  answer: string;
+}
+
+export interface SupportService {
   id: string;
   slug: string;
-  name: string;
-  modelNumber: string;
-  category: CategorySlug;
+  title: string;
+  category: SupportCategorySlug;
   categoryLabel: string;
   shortDescription: string;
   fullDescription: string;
-  price: number;
-  originalPrice?: number;
-  currency: "USD";
-  imageGallery: ProductImage[];
-  printTechnology: PrintTechnology;
-  printSpeed: string;
-  printSpeedPpm: number;
-  maxResolution: string;
-  connectivity: string[];
-  wireless: boolean;
-  multifunction: boolean;
-  colourCapability: ColourCapability;
-  duplexSupport: boolean;
-  paperSizes: string[];
-  paperCapacity: string;
-  dimensions: string;
-  weight: string;
-  packageContents: string[];
-  printingFeatures: string[];
-  availability: AvailabilityStatus;
-  featured: boolean;
-  newArrival: boolean;
+  supportScope: string;
+  operatingSystems: string[];
+  imageGallery: SupportImage[];
+  commonSymptoms: string[];
+  possibleCauses: string[];
+  troubleshootingSteps: string[];
+  whenToRequestSupport: string;
+  officialDriverNote: string;
+  relatedServices: string[];
+  faqs: SupportFaq[];
+  seoTitle: string;
+  seoDescription: string;
 }
 
-export interface CategoryInfo {
-  slug: CategorySlug;
-  name: string;
-  shortName: string;
+export interface TroubleshootingGuide {
+  id: string;
+  slug: string;
+  title: string;
+  category: SupportCategorySlug;
+  categoryLabel: string;
+  problemDescription: string;
+  commonSymptoms: string[];
+  possibleCauses: string[];
+  safeInitialChecks: string[];
+  stepByStepGuidance: string[];
+  modelLimitations: string;
+  relatedServiceSlug: string;
+  relatedServiceTitle: string;
+}
+
+export interface PrinterTypeSupport {
+  id: string;
+  title: string;
   description: string;
-  editorialIntro: string;
+  commonFocus: string;
   image: string;
   imageAlt: string;
-  idealFor: string;
+  href: string;
+}
+
+export interface SetupSection {
+  id: string;
+  stepNumber: string;
+  title: string;
+  summary: string;
+  checklist: string[];
+  modelNote?: string;
 }
 
 export interface FaqItem {
   id: string;
   question: string;
   answer: string;
-  category: "Buying Guide" | "Connectivity" | "Technology" | "Orders & Policy";
-  isDemoPolicyNote?: boolean;
+  category: "Troubleshooting" | "Setup & Drivers" | "Connectivity" | "Service & Policy";
 }
 
 export interface PolicySection {
@@ -86,18 +95,6 @@ export interface PolicyDocument {
   lastUpdated: string;
   draftNotice: string;
   sections: PolicySection[];
-}
-
-export interface CartItem {
-  productId: string;
-  slug: string;
-  name: string;
-  modelNumber: string;
-  categoryLabel: string;
-  price: number;
-  currency: string;
-  image: string;
-  quantity: number;
 }
 
 export interface CookiePreferences {

@@ -40,7 +40,7 @@ export function CookieBanner() {
               </h2>
             </div>
             <p className="text-[13px] text-[#64748B] leading-relaxed">
-              Printform uses strictly necessary local storage to keep your demonstration cart working.
+              This site uses strictly necessary local storage only to remember your cookie choice.
               Optional analytics, preferences, and marketing categories are disabled by default. Read
               our{" "}
               <Link href="/cookie-policy" className="text-[#315D7D] underline underline-offset-2">
