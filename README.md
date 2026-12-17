@@ -1,111 +1,82 @@
-# Printform — Printer E-Commerce Storefront (Demonstration)
+# HP-Print — Independent Printer Technical Support (Demonstration)
 
-A production-structured, responsive Next.js App Router demonstration storefront for printer and office hardware retail.
+A responsive Next.js App Router site for an independent printer technical support service: support services, troubleshooting guides, printer setup guidance and a support request form.
 
-> **Demonstration Status:** All company details, product models, specifications, pricing (`USD`), shipping timelines, and legal/policy documents are temporary placeholders pending client content approval. No live payment gateway, order processing, email backend, or analytics scripts are connected.
+> **Demonstration status:** Company details, contact details and legal documents are placeholders pending client approval. No support backend, email service, CRM or analytics is connected. Forms validate in the browser and discard what was entered.
+
+> **Brand approval required:** The name "HP-Print" is flagged for trademark review and explicit client approval before public launch. The site presents HP-Print as independent and not affiliated with, endorsed by, or authorized by HP Inc. or other printer manufacturers. Do not add manufacturer logos, "official" or "authorized" wording, or warranty claims.
 
 ## Tech Stack
 
 - **Framework:** Next.js (App Router) + TypeScript
-- **Styling:** Tailwind CSS v4 + custom design tokens (`src/styles/tokens.css`)
+- **Styling:** Tailwind CSS v4 + design tokens (`src/styles/tokens.css`)
 - **Typography:** `Manrope` (headings) and `Inter` (body) via `next/font/google`
-- **State Management:** Zustand with `localStorage` persistence (`src/store/cartStore.ts`, `src/store/consentStore.ts`)
-- **Forms & Validation:** React Hook Form + Zod (`@hookform/resolvers/zod`)
+- **State:** Zustand, used only for cookie consent (`src/store/consentStore.ts`)
+- **Forms & Validation:** React Hook Form + Zod
 - **Animation:** Motion (`motion/react`) with `prefers-reduced-motion` support
 - **Icons:** Lucide React
+
+## Routes
+
+| Route | Purpose |
+| :--- | :--- |
+| `/` | Homepage |
+| `/services` | Searchable, filterable support services |
+| `/services/[slug]` | Service detail: symptoms, causes, steps, FAQs |
+| `/troubleshooting` | Searchable troubleshooting guides |
+| `/troubleshooting/[slug]` | Individual guide |
+| `/printer-setup` | Nine-stage setup guidance |
+| `/support-request` | Support request form (`?issue=<service-slug>` preselects the category) |
+| `/about`, `/faq`, `/contact` | Company pages (`/contact?topic=<service-slug>` preselects a topic) |
+| `/privacy-policy`, `/cookie-policy`, `/terms-and-conditions`, `/service-disclaimer` | Draft legal pages |
+
+Retired e-commerce routes redirect (temporary, 307) in `next.config.ts`: `/shop`, `/shop/category/*` and `/product/*` to `/services`; `/cart` and `/checkout` to `/support-request`; `/shipping-policy` and `/return-policy` to `/service-disclaimer`. Switch them to permanent once the route structure is approved.
 
 ## Project Structure
 
 ```text
 src/
-  app/
-    about/
-    cart/
-    checkout/
-    contact/
-    cookie-policy/
-    faq/
-    privacy-policy/
-    product/[slug]/
-    return-policy/
-    shipping-policy/
-    shop/
-      category/[slug]/
-    terms-and-conditions/
-    globals.css
-    layout.tsx
-    not-found.tsx
-    page.tsx
-    robots.ts
-    sitemap.ts
+  app/                 routes listed above, plus layout, not-found, robots, sitemap, icon
   components/
-    cart/
-    consent/
-    forms/
-    home/
-    layout/
-    products/
-    ui/
+    chat/ consent/ forms/ home/ layout/ motion/ services/ troubleshooting/ ui/
   config/
-    navigation.ts
-    site.ts
+    site.ts            brand, disclosure, contact placeholders, SEO, site URL
+    navigation.ts      header and footer links
   data/
-    categories.ts
-    faqs.ts
-    policies.ts
-    products.ts
-  hooks/
-  lib/
+    services.ts        support services and issue categories
+    troubleshooting.ts troubleshooting guides
+    setup-guides.ts    printer setup stages
+    printer-types.ts   support by printer type
+    faqs.ts            site FAQs
+    policies.ts        draft legal documents
   services/
-  store/
-  styles/
-  types/
-public/
-  images/
-    brand/
-    categories/
-    hero/
-    lifestyle/
-    products/
+    supportRequest.ts  support request submission (demonstration stub)
+    enquiry.ts         contact enquiry submission (demonstration stub)
+  store/ hooks/ lib/ styles/ types/
+public/images/         hero, lifestyle, categories, products (printer photography)
 ```
 
 ## Getting Started
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Run the local development server:
-   ```bash
-   npm run dev
-   ```
-3. Run quality checks and production build:
-   ```bash
-   npm run typecheck
-   npm run lint
-   npm run build
-   ```
+```bash
+npm install
+npm run dev
+npm run typecheck
+npm run lint
+npm run build
+```
 
-## Deploying to Vercel
+## Replacing Placeholder Content
 
-This repository is ready for zero-configuration deployment on Vercel:
-1. Push the project to a Git repository.
-2. Import the repository in Vercel (`Framework Preset: Next.js`).
-3. Keep `siteConfig.seo.allowIndexing` set to `false` in `src/config/site.ts` until final approved client content is supplied (then set to `true` and update `BASE_URL` in `src/app/sitemap.ts`).
+- **Brand, disclosure, contact details, legal entity, site URL:** `src/config/site.ts`
+- **Header and footer links:** `src/config/navigation.ts`
+- **Services, guides, setup stages, FAQs:** files in `src/data/`
+- **Legal documents:** `src/data/policies.ts`, after client and legal review
 
-## Replacing Dummy Data with Client Information
+## Before Launch
 
-All business information, navigation, products, and policies are centralized and decoupled from UI components:
-- **Brand, Contact, Currency & Legal Entity:** Edit `src/config/site.ts`.
-- **Header & Footer Links:** Edit `src/config/navigation.ts`.
-- **Printer Categories:** Edit `src/data/categories.ts` and replace images in `public/images/categories/`.
-- **Printer Catalogue (Models, Specs, Pricing, Galleries):** Edit `src/data/products.ts` and replace images in `public/images/products/` (see `ASSET_MANIFEST.md`).
-- **FAQs:** Edit `src/data/faqs.ts`.
-- **Draft Legal Policies:** Edit `src/data/policies.ts` after client and legal counsel review.
-
-## Remaining Backend Integrations (Before Live Launch)
-
-- **Payment & Order Processing:** Connect a real checkout backend / payment provider (e.g., Stripe) to `/checkout` and implement server-side order creation, tax calculation, and shipping rate calculation.
-- **Email / CRM Integration:** Implement an API route / server action behind `src/services/enquiry.ts` (`submitEnquiryDemo`) and the newsletter signup form (`src/components/home/NewsletterSection.tsx`).
-- **Inventory & Catalog CMS:** Replace static `src/data/products.ts` reads with a headless CMS or commerce API if live stock synchronization is required.
-- **Consent-Gated Analytics:** Wire approved analytics or marketing scripts exclusively behind the `analytics` / `marketing` flags in `useConsentStore` (`src/store/consentStore.ts`).
+- **Support requests and enquiries:** replace the bodies of `submitSupportRequestDemo` (`src/services/supportRequest.ts`) and `submitEnquiryDemo` (`src/services/enquiry.ts`) with a server action or API route that writes to the chosen CRM, email or ticketing system, then update the on-page "not delivered" wording.
+- **Live chat widget:** currently answers from local canned topics; connect or remove.
+- **Analytics:** load any scripts only behind the `analytics` / `marketing` flags in `useConsentStore`.
+- **Indexing:** `siteConfig.seo.allowIndexing` is `false` (robots disallow + noindex). Set it to `true` and update `siteConfig.siteUrl` only after approval.
+- **Paid support:** if introduced, add cancellation and refund policies after client approval.
