@@ -31,6 +31,12 @@ import { EASE_OUT_EXPO } from "@/lib/motion";
  *   embed script (next/script, lazyOnload, injected once) -> Tawk_API.onLoad ->
  *   Tawk_API.maximize(); from then on Tawk.to's own launcher replaces the site's.
  *
+ * Automatic opening
+ * - On desktop-width screens the chat opens by itself once per browser session, 5 seconds
+ *   after Tawk.to reports that it has loaded. It never loads Tawk.to or grants consent: it
+ *   only acts once the widget is already running. It is skipped on small screens, when the
+ *   visitor has already opened the chat, and while a conversation is in progress.
+ *
  * Layout
  * - Tawk.to has no supported launcher offset. Where something occupies the bottom edge on
  *   small screens (the cookie banner, or the mobile call bar once a toll-free number is
@@ -50,6 +56,7 @@ interface TawkApi {
   showWidget?: () => void;
   maximize?: () => void;
   isChatMaximized?: () => boolean;
+  isChatOngoing?: () => boolean;
   shutdown?: () => void;
 }
 
@@ -71,6 +78,12 @@ const WIDGET_Z_INDEX = 40;
 const LOAD_TIMEOUT_MS = 20000;
 const PANEL_ID = "hp-print-live-chat-panel";
 const COOKIE_BANNER_SELECTOR = 'aside[aria-label="Cookie consent notice"]';
+
+/** Delay between Tawk.to finishing loading and the chat opening by itself. */
+const AUTO_OPEN_DELAY_MS = 5000;
+/** Screens at least this wide get the automatic opening; phones and tablets stay minimized. */
+const AUTO_OPEN_QUERY = "(min-width: 1024px)";
+const AUTO_OPEN_SESSION_KEY = "hp-print-chat-auto-opened";
 
 /** True once the embed script has been requested in this page load. */
 let embedRequested = false;
@@ -114,6 +127,48 @@ function syncWidgetVisibility() {
 function openTawkChat() {
   window.Tawk_API?.showWidget?.();
   window.Tawk_API?.maximize?.();
+}
+
+let autoOpenTimer: number | undefined;
+
+function hasAutoOpenedThisSession() {
+  try {
+    return window.sessionStorage.getItem(AUTO_OPEN_SESSION_KEY) === "1";
+  } catch {
+    // Without session storage the opening cannot be limited to once, so it is skipped.
+    return true;
+  }
+}
+
+/** Records that the chat has been opened in this session, by the timer or by the visitor. */
+function markChatOpenedThisSession() {
+  window.clearTimeout(autoOpenTimer);
+  autoOpenTimer = undefined;
+  try {
+    window.sessionStorage.setItem(AUTO_OPEN_SESSION_KEY, "1");
+  } catch {
+    // Nothing to record in restricted browsing modes.
+  }
+}
+
+/** Opens the chat once per session on desktop, a short while after Tawk.to has loaded. */
+function scheduleAutoOpen() {
+  if (autoOpenTimer !== undefined || hasAutoOpenedThisSession()) return;
+  if (!window.matchMedia(AUTO_OPEN_QUERY).matches) return;
+
+  autoOpenTimer = window.setTimeout(() => {
+    autoOpenTimer = undefined;
+    const api = window.Tawk_API;
+    const isBlocked =
+      hasAutoOpenedThisSession() ||
+      !window.matchMedia(AUTO_OPEN_QUERY).matches ||
+      useConsentStore.getState().isModalOpen ||
+      !useConsentStore.getState().preferences.liveChat ||
+      (api?.isChatMaximized?.() ?? false) ||
+      (api?.isChatOngoing?.() ?? false);
+    markChatOpenedThisSession();
+    if (!isBlocked) api?.maximize?.();
+  }, AUTO_OPEN_DELAY_MS);
 }
 
 function isTawkStorageKey(name: string) {
@@ -193,12 +248,18 @@ export function LiveChatWidget() {
       setIsStarting(false);
       if (openWhenReadyRef.current) {
         openWhenReadyRef.current = false;
+        markChatOpenedThisSession();
         openTawkChat();
       } else {
         syncWidgetVisibility();
+        scheduleAutoOpen();
       }
     };
-    api.onChatMaximized = () => setIsChatOpen(true);
+    api.onChatMaximized = () => {
+      // Opened by the visitor before the timer fired: the automatic opening is no longer needed.
+      markChatOpenedThisSession();
+      setIsChatOpen(true);
+    };
     api.onChatMinimized = () => {
       setIsChatOpen(false);
       syncWidgetVisibility();
@@ -211,6 +272,7 @@ export function LiveChatWidget() {
   useEffect(() => {
     if (!hydrated || isEnabled) return;
     if (embedRequested) {
+      window.clearTimeout(autoOpenTimer);
       window.Tawk_API?.hideWidget?.();
       window.Tawk_API?.shutdown?.();
       clearTawkBrowserData();
