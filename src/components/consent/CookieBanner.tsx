@@ -41,7 +41,8 @@ export function CookieBanner() {
             </div>
             <p className="text-[13px] text-[#64748B] leading-relaxed">
               This site uses strictly necessary local storage only to remember your cookie choice.
-              Optional analytics, preferences, and marketing categories are disabled by default. Read
+              Optional analytics, preferences, marketing and third-party live chat are off by default; the
+              chat button asks separately. Read
               our{" "}
               <Link href="/cookie-policy" className="text-[#315D7D] underline underline-offset-2">
                 Cookie Policy

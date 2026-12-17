@@ -18,7 +18,12 @@ function CookieModalContent({
 }: {
   preferences: CookiePreferences;
   closeModal: () => void;
-  savePreferences: (prefs: { analytics: boolean; marketing: boolean; preferences: boolean }) => void;
+  savePreferences: (prefs: {
+    analytics: boolean;
+    marketing: boolean;
+    preferences: boolean;
+    liveChat: boolean;
+  }) => void;
   acceptAll: () => void;
   rejectNonEssential: () => void;
 }) {
@@ -26,6 +31,7 @@ function CookieModalContent({
   const [analytics, setAnalytics] = useState(preferences.analytics);
   const [marketing, setMarketing] = useState(preferences.marketing);
   const [prefs, setPrefs] = useState(preferences.preferences);
+  const [liveChat, setLiveChat] = useState(preferences.liveChat);
 
   useEffect(() => {
     function handleEsc(e: KeyboardEvent) {
@@ -78,8 +84,8 @@ function CookieModalContent({
         <div className="p-6 space-y-4 max-h-[65vh] overflow-y-auto">
           <p className="text-[13.5px] text-[#64748B] leading-relaxed">
             No third-party analytics or marketing trackers are connected during this demonstration
-            phase. Live chat is the only optional third-party service. Your choices are stored
-            locally in your browser.
+            phase. Live chat is the only optional third-party service and is chosen separately.
+            Your choices are stored locally in your browser.
           </p>
 
           <div className="border border-[#E2E6E9] rounded-[4px] divide-y divide-[#E2E6E9]">
@@ -97,14 +103,30 @@ function CookieModalContent({
               <div>
                 <p className="text-[14px] font-medium text-[#18232D]">Preferences</p>
                 <p className="text-[12.5px] text-[#64748B] mt-0.5">
-                  Enables Tawk.to live chat. Tawk.to sets its own cookies and receives your IP
-                  address, browser details and pages viewed while chat is active.
+                  Remembers display and regional options when available.
                 </p>
               </div>
               <input
                 type="checkbox"
                 checked={prefs}
                 onChange={(e) => setPrefs(e.target.checked)}
+                className="mt-1 h-4 w-4 accent-[#315D7D] cursor-pointer"
+              />
+            </label>
+
+            <label className="p-4 flex items-start justify-between gap-4 cursor-pointer">
+              <div>
+                <p className="text-[14px] font-medium text-[#18232D]">Live Chat (Tawk.to)</p>
+                <p className="text-[12.5px] text-[#64748B] mt-0.5">
+                  Loads the third-party, AI-assisted support chat. Tawk.to sets its own cookies and
+                  receives your IP address, browser details, pages viewed and messages. Not changed
+                  by Reject Non-Essential; switch it off here to withdraw.
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                checked={liveChat}
+                onChange={(e) => setLiveChat(e.target.checked)}
                 className="mt-1 h-4 w-4 accent-[#315D7D] cursor-pointer"
               />
             </label>
@@ -154,7 +176,7 @@ function CookieModalContent({
             variant="primary"
             size="sm"
             onClick={() =>
-              savePreferences({ analytics, marketing, preferences: prefs })
+              savePreferences({ analytics, marketing, preferences: prefs, liveChat })
             }
           >
             Save Preferences

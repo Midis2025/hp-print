@@ -102,5 +102,7 @@ export interface CookiePreferences {
   analytics: boolean;
   marketing: boolean;
   preferences: boolean;
+  /** Third-party live chat (Tawk.to). Chosen separately from the cookie categories above. */
+  liveChat: boolean;
   updatedAt: string;
 }
