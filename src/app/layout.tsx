@@ -6,7 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { CookiePreferencesModal } from "@/components/consent/CookiePreferencesModal";
-import { LiveChatWidget } from "@/components/chat/LiveChatWidget";
+import { LiveChatWidget } from "@/components/support/LiveChatWidget";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { MobileCallBar } from "@/components/support/MobileCallBar";
 

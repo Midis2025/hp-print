@@ -18,7 +18,7 @@ export const policies: Record<string, PolicyDocument> = {
         heading: "1. Independent Platform & Demonstration Scope",
         paragraphs: [
           `${siteConfig.brandName} (${siteConfig.company.legalName}) operates as an independent printer technical support platform (${siteConfig.independentDisclosure}).`,
-          "During the current demonstration phase, no backend ticketing system, CRM, email server, or payment processor is connected.",
+          "During the current demonstration phase, no backend ticketing system, CRM, email server, or payment processor is connected. The only connected third-party service is the optional Tawk.to live chat described in section 5, which stays switched off until you enable it.",
         ],
       },
       {
@@ -47,8 +47,20 @@ export const policies: Record<string, PolicyDocument> = {
         ],
       },
       {
+        id: "live-chat",
+        heading: "5. Live Chat (Tawk.to)",
+        paragraphs: [
+          `Live chat on this site is provided through Tawk.to, a third-party chat service operated by tawk.to inc. Conversations are answered by ${siteConfig.brandName} staff, an independent printer support provider, and not by HP Inc. or any other printer manufacturer.`,
+          "The chat widget is loaded only after you enable the Preferences category in the cookie settings. Until then no request is made to Tawk.to and the widget sets nothing in your browser.",
+          "Once enabled, your browser connects directly to Tawk.to servers. Tawk.to then receives your IP address, browser and device details, the pages you view on this site while the widget is active, the messages you send, and any name, email address or files you choose to provide in the chat. The widget stores Tawk.to cookies and local storage entries on your device to recognise your browser and keep a conversation going between pages.",
+          "Chat transcripts and visitor details are stored in the Tawk.to account used by this site and are handled by Tawk.to under its own privacy policy. Retention periods, the storage region and the data processing agreement with Tawk.to must be confirmed by the client and legal counsel before launch.",
+          "If you switch the Preferences category off again, the widget is disconnected, the Tawk.to cookies and storage entries it created on this site are deleted from your browser, and the page reloads without the chat script. This does not delete conversations or visitor records already held by Tawk.to; use the privacy contact below to ask for those to be removed.",
+          "Never share computer passwords, Wi-Fi passwords, one-time passcodes (OTPs), payment card or banking details, or remote access credentials in live chat. Support staff will not ask for them.",
+        ],
+      },
+      {
         id: "contact",
-        heading: "5. Privacy Contact Placeholder",
+        heading: "6. Privacy Contact Placeholder",
         paragraphs: [
           `Placeholder privacy inquiries may be addressed to ${siteConfig.contact.email}.`,
         ],
@@ -67,7 +79,7 @@ export const policies: Record<string, PolicyDocument> = {
         id: "what-are-cookies",
         heading: "1. Browser Storage & Cookies",
         paragraphs: [
-          `${siteConfig.brandName} separates browser storage into Strictly Necessary, Preferences, Analytics, and Marketing categories. No optional tracking scripts are loaded during this demonstration phase.`,
+          `${siteConfig.brandName} separates browser storage into Strictly Necessary, Preferences, Analytics, and Marketing categories. No optional third-party script is loaded unless you enable its category. The only optional service currently connected is Tawk.to live chat, which belongs to the Preferences category.`,
         ],
       },
       {
@@ -75,7 +87,7 @@ export const policies: Record<string, PolicyDocument> = {
         heading: "2. Cookie Categories",
         paragraphs: [
           "Strictly Necessary: Always active solely to remember your cookie consent selection.",
-          "Preferences (Disabled by default): Reserved for future UI preferences such as preferred operating system filter defaults.",
+          "Preferences (Disabled by default): Enables the Tawk.to live chat widget. When enabled, Tawk.to sets the cookies twk_idm_key, twk_uuid_<property id> and TawkConnectionTime, and browser storage entries beginning with twk_ (plus a short-lived session entry named previousNav), to identify your browser, keep a conversation going between pages and manage the chat connection. Your browser also connects directly to tawk.to servers, which receive your IP address, browser details and the pages you view while the widget is active.",
           "Analytics (Disabled by default): Reserved for future aggregated traffic and guide helpfulness metrics if connected after client approval.",
           "Marketing (Disabled by default): Reserved for future campaign attribution only if explicitly enabled and consented to.",
         ],
@@ -85,6 +97,7 @@ export const policies: Record<string, PolicyDocument> = {
         heading: "3. Updating or Withdrawing Consent",
         paragraphs: [
           "You may accept, reject non-essential storage, or adjust individual categories at any time using the 'Manage Cookie Preferences' button in the site footer.",
+          "Switching the Preferences category off disconnects the live chat widget, deletes the Tawk.to cookies and storage entries listed above from your browser and reloads the page without the chat script. Conversations and visitor records already held by Tawk.to are not removed by this step; see the Privacy Policy for how to request their deletion.",
         ],
       },
     ],

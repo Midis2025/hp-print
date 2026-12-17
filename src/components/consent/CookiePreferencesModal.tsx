@@ -78,7 +78,8 @@ function CookieModalContent({
         <div className="p-6 space-y-4 max-h-[65vh] overflow-y-auto">
           <p className="text-[13.5px] text-[#64748B] leading-relaxed">
             No third-party analytics or marketing trackers are connected during this demonstration
-            phase. Preferences are stored locally in your browser.
+            phase. Live chat is the only optional third-party service. Your choices are stored
+            locally in your browser.
           </p>
 
           <div className="border border-[#E2E6E9] rounded-[4px] divide-y divide-[#E2E6E9]">
@@ -96,7 +97,8 @@ function CookieModalContent({
               <div>
                 <p className="text-[14px] font-medium text-[#18232D]">Preferences</p>
                 <p className="text-[12.5px] text-[#64748B] mt-0.5">
-                  Remembers display and regional catalog options when available.
+                  Enables Tawk.to live chat. Tawk.to sets its own cookies and receives your IP
+                  address, browser details and pages viewed while chat is active.
                 </p>
               </div>
               <input
