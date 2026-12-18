@@ -116,9 +116,9 @@ function CookieModalContent({
 
             <label className="p-4 flex items-start justify-between gap-4 cursor-pointer">
               <div>
-                <p className="text-[14px] font-medium text-[#18232D]">Live Chat (Tawk.to)</p>
+                <p className="text-[14px] font-medium text-[#18232D]">Live Chat (Text)</p>
                 <p className="text-[13px] text-[#64748B] mt-0.5">
-                  Loads the third-party, AI-assisted support chat. Tawk.to sets its own cookies and
+                  Loads the third-party, AI-assisted support chat. Text (text.com) sets its own cookies and
                   receives your IP address, browser details, pages viewed and messages. Not changed
                   by Reject Non-Essential; switch it off here to withdraw.
                 </p>
