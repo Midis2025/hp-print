@@ -16,8 +16,6 @@ interface ConsentState {
     preferences: boolean;
     liveChat: boolean;
   }) => void;
-  /** Chat-specific consent given from the chat launcher. Leaves every cookie category untouched. */
-  grantLiveChat: () => void;
   openModal: () => void;
   closeModal: () => void;
 }
@@ -50,7 +48,7 @@ export const useConsentStore = create<ConsentState>()(
             updatedAt: new Date().toISOString(),
           },
         }),
-      // Live chat is requested and withdrawn on its own, so this keeps the visitor's chat choice.
+      // Live chat is switched on and off on its own, so this keeps the visitor's chat choice.
       rejectNonEssential: () =>
         set((state) => ({
           hasResponded: true,
@@ -77,14 +75,6 @@ export const useConsentStore = create<ConsentState>()(
             updatedAt: new Date().toISOString(),
           },
         }),
-      grantLiveChat: () =>
-        set((state) => ({
-          preferences: {
-            ...state.preferences,
-            liveChat: true,
-            updatedAt: new Date().toISOString(),
-          },
-        })),
       openModal: () => set({ isModalOpen: true }),
       closeModal: () => set({ isModalOpen: false }),
     }),

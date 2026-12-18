@@ -15,8 +15,8 @@ const OFFSET_VAR = "--mobile-call-bar-offset";
 /**
  * Mobile-only sticky call bar. Renders nothing until a verified toll-free number
  * is configured, and waits until the cookie banner has been answered so the two
- * never stack. While visible it publishes its height as a CSS variable that the
- * chat launcher uses to sit above it, and reserves space below the footer.
+ * never stack. While visible it publishes its height as a CSS variable for other
+ * floating elements, and reserves space below the footer.
  */
 export function MobileCallBar() {
   const { isActive, telHref, display } = getTollFreeState();

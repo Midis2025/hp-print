@@ -38,7 +38,7 @@ Retired e-commerce routes redirect (temporary, 307) in `next.config.ts`: `/shop`
 src/
   app/                 routes listed above, plus layout, not-found, robots, sitemap, icon
   components/
-    chat/ consent/ forms/ home/ layout/ motion/ services/ troubleshooting/ ui/
+    consent/ forms/ home/ layout/ motion/ services/ troubleshooting/ ui/
   config/
     site.ts            brand, disclosure, contact placeholders, SEO, site URL
     navigation.ts      header and footer links
@@ -76,7 +76,7 @@ npm run build
 ## Before Launch
 
 - **Support requests and enquiries:** replace the bodies of `submitSupportRequestDemo` (`src/services/supportRequest.ts`) and `submitEnquiryDemo` (`src/services/enquiry.ts`) with a server action or API route that writes to the chosen CRM, email or ticketing system, then update the on-page "not delivered" wording.
-- **Live chat widget:** currently answers from local canned topics; connect or remove.
+- **Live chat widget:** Tawk.to only (`src/components/support/LiveChatWidget.tsx`), loaded after Live Chat consent. Set `NEXT_PUBLIC_TAWK_PROPERTY_ID` and `NEXT_PUBLIC_TAWK_WIDGET_ID`; the site renders no chat UI of its own.
 - **Analytics:** load any scripts only behind the `analytics` / `marketing` flags in `useConsentStore`.
 - **Indexing:** `siteConfig.seo.allowIndexing` is `false` (robots disallow + noindex). Set it to `true` and update `siteConfig.siteUrl` only after approval.
 - **Paid support:** if introduced, add cancellation and refund policies after client approval.
