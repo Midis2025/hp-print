@@ -20,7 +20,7 @@ export function TollFreeContact({ variant, className }: TollFreeContactProps) {
     return (
       <p
         className={cn(
-          "items-center gap-1.5 text-[12.5px] leading-snug text-[#18232D] whitespace-nowrap",
+          "items-center gap-1.5 text-[13px] leading-snug text-[#18232D] whitespace-nowrap",
           className
         )}
       >
@@ -100,8 +100,8 @@ export function TollFreeContact({ variant, className }: TollFreeContactProps) {
                 {tollFreeCopy.placeholder}
               </p>
             )}
-            {isActive && hours && <p className="mt-1 text-[13.5px] text-[#64748B]">{hours}</p>}
-            <p className="mt-2 text-[13.5px] text-[#64748B] leading-relaxed">
+            {isActive && hours && <p className="mt-1 text-[14px] text-[#64748B]">{hours}</p>}
+            <p className="mt-2 text-[14px] text-[#64748B] leading-relaxed">
               {tollFreeCopy.description}
             </p>
           </div>

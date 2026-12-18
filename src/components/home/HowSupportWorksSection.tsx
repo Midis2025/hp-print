@@ -45,7 +45,7 @@ export function HowSupportWorksSection() {
                 <h3 className="mt-2 font-[family-name:var(--font-manrope)] text-[19px] font-semibold text-[#18232D]">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-[14.5px] text-[#64748B] leading-relaxed">
+                <p className="mt-3 text-[15px] text-[#64748B] leading-relaxed">
                   {item.description}
                 </p>
               </div>

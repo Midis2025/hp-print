@@ -13,17 +13,17 @@ export const metadata: Metadata = {
 
 export default function PrinterSetupPage() {
   return (
-    <div className="bg-[#F8F9F7] py-10 md:py-14">
+    <div className="bg-[#F8F9F7] pf-page">
       <div className="pf-container">
         <Breadcrumbs items={[{ label: "Printer Setup" }]} />
 
-        <div className="max-w-4xl">
-          <div className="pb-8 border-b border-[#E2E6E9]">
+        <div className="max-w-5xl">
+          <div className="pb-8 border-b border-[#E2E6E9] [&>*]:max-w-[44rem]">
             <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#315D7D] mb-2">
               Setup Guidance · {setupSections.length} Stages
             </p>
             <h1 className="pf-page-title text-[#18232D]">Printer Setup Guide</h1>
-            <p className="mt-3 text-[15.5px] text-[#64748B] leading-relaxed">
+            <p className="mt-3 text-[16px] text-[#64748B] leading-relaxed">
               A structured walkthrough for getting a printer from the box to its first test page,
               covering USB and wireless connections on Windows and macOS.
             </p>
@@ -34,7 +34,7 @@ export default function PrinterSetupPage() {
               className="w-5 h-5 text-[#315D7D] shrink-0 mt-0.5"
               aria-hidden="true"
             />
-            <p className="text-[13.5px] text-[#18232D] leading-relaxed">
+            <p className="text-[14px] text-[#18232D] leading-relaxed">
               Exact procedures depend on your printer model. Treat this page as general guidance
               and follow the official documentation from your printer manufacturer for
               model-specific installation requirements and verified driver downloads.
@@ -45,12 +45,12 @@ export default function PrinterSetupPage() {
             {/* Table of Contents */}
             <nav
               aria-label="Setup stages"
-              className="md:col-span-4 bg-white border border-[#E2E6E9] rounded-[4px] p-5 md:sticky md:top-24"
+              className="md:col-span-4 lg:col-span-3 bg-white border border-[#E2E6E9] rounded-[4px] p-5 md:sticky md:top-24"
             >
-              <p className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#64748B] mb-3">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#64748B] mb-3">
                 Contents
               </p>
-              <ul className="space-y-2 text-[13.5px]">
+              <ul className="space-y-2 text-[14px]">
                 {setupSections.map((section) => (
                   <li key={section.id}>
                     <a
@@ -65,7 +65,7 @@ export default function PrinterSetupPage() {
             </nav>
 
             {/* Setup Stages */}
-            <article className="md:col-span-8 bg-white border border-[#E2E6E9] rounded-[4px] p-6 sm:p-8 space-y-8">
+            <article className="md:col-span-8 lg:col-span-9 bg-white border border-[#E2E6E9] rounded-[4px] p-6 sm:p-8 space-y-8">
               {setupSections.map((section) => (
                 <section key={section.id} id={section.id} className="scroll-mt-24">
                   <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-[#315D7D] mb-1.5">
@@ -75,7 +75,7 @@ export default function PrinterSetupPage() {
                     {section.title}
                   </h2>
                   <p className="text-[15px] text-[#475569] leading-relaxed">{section.summary}</p>
-                  <ul className="mt-4 space-y-2 text-[14.5px] text-[#475569] leading-relaxed">
+                  <ul className="mt-4 space-y-2 text-[15px] text-[#475569] leading-relaxed">
                     {section.checklist.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#315D7D] mt-2.5 shrink-0" />
@@ -84,7 +84,7 @@ export default function PrinterSetupPage() {
                     ))}
                   </ul>
                   {section.modelNote && (
-                    <p className="mt-4 text-[12.5px] text-[#64748B] leading-relaxed">
+                    <p className="mt-4 text-[13px] text-[#64748B] leading-relaxed">
                       Model note: {section.modelNote}
                     </p>
                   )}
@@ -112,7 +112,7 @@ export default function PrinterSetupPage() {
                     Browse Troubleshooting Guides
                   </ButtonLink>
                 </div>
-                <p className="mt-5 text-[12.5px] text-[#64748B] leading-relaxed">
+                <p className="mt-5 text-[13px] text-[#64748B] leading-relaxed">
                   {siteConfig.independentDisclosure}
                 </p>
               </section>

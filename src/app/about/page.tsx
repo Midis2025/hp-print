@@ -20,7 +20,7 @@ export default function AboutPage() {
   return (
     <div className="bg-[#F8F9F7]">
       {/* Page Introduction */}
-      <section className="py-10 md:py-16 border-b border-[#E2E6E9]">
+      <section className="pf-page border-b border-[#E2E6E9]">
         <div className="pf-container">
           <Breadcrumbs items={[{ label: "About Us" }]} />
 
@@ -37,7 +37,7 @@ export default function AboutPage() {
               configuration and everyday printing problems, and give people a straightforward way
               to ask for further help.
             </p>
-            <p className="mt-4 text-[13.5px] text-[#475569] leading-relaxed">
+            <p className="mt-4 text-[14px] text-[#475569] leading-relaxed">
               {siteConfig.independentDisclosure}
             </p>
           </div>
@@ -68,7 +68,7 @@ export default function AboutPage() {
                 Useful information first
               </h2>
             </div>
-            <div className="lg:col-span-8 space-y-4 text-[15.5px] text-[#475569] leading-relaxed max-w-2xl">
+            <div className="lg:col-span-8 space-y-4 text-[16px] text-[#475569] leading-relaxed max-w-2xl">
               <p>
                 Most printer problems have a short list of likely causes: a paused queue, a changed
                 network address, a mismatched driver or a sheet caught in the paper path. We
@@ -103,7 +103,7 @@ export default function AboutPage() {
               <h2 className="pf-section-title text-[#18232D]">
                 Structured guides for real printer problems
               </h2>
-              <p className="text-[15.5px] text-[#475569] leading-relaxed">
+              <p className="text-[16px] text-[#475569] leading-relaxed">
                 Every guide follows the same order: what the problem looks like, what usually
                 causes it, the safe checks to make first and the steps to work through. Where a
                 procedure differs between printer models or operating systems, the guide says so.
@@ -113,7 +113,7 @@ export default function AboutPage() {
                 model-specific instructions, we point you to your printer manufacturer&apos;s
                 official website.
               </p>
-              <ul className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-[14.5px] text-[#475569]">
+              <ul className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-[15px] text-[#475569]">
                 {supportCategories.map((cat) => (
                   <li key={cat.slug} className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#315D7D] mt-2 shrink-0" />
@@ -135,7 +135,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <div className="lg:col-span-8 space-y-5 max-w-2xl">
-              <p className="text-[15.5px] text-[#475569] leading-relaxed">
+              <p className="text-[16px] text-[#475569] leading-relaxed">
                 If a guide does not resolve the problem, describe your printer, the connected
                 device and what is happening in a support request. The request form asks only for
                 the details needed to understand the issue, and never for passwords, payment
@@ -153,7 +153,7 @@ export default function AboutPage() {
                 <p>{siteConfig.contact.address}</p>
                 <p>{siteConfig.contact.hours}</p>
               </div>
-              <p className="text-[13.5px] text-[#475569] leading-relaxed">
+              <p className="text-[14px] text-[#475569] leading-relaxed">
                 {siteConfig.independentDisclosure}
               </p>
               <div className="pt-2 flex flex-wrap gap-3">

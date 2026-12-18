@@ -14,11 +14,26 @@ export function StaggerGrid({ children, className }: StaggerGridProps) {
   const prefersReduced = useReducedMotion();
   const { revealY, staggerDelay } = useViewportMotion();
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
   const items = Children.toArray(children);
+
+  // Same markup as the animated version, already in its final state.
+  if (prefersReduced) {
+    return (
+      <motion.div className={className}>
+        {items.map((child, index) => (
+          <motion.div
+            key={(child as { key?: string | number })?.key ?? index}
+            initial={false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0 }}
+            className="h-full"
+          >
+            {child}
+          </motion.div>
+        ))}
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div

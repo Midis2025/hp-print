@@ -75,14 +75,14 @@ function CookieModalContent({
             type="button"
             onClick={closeModal}
             aria-label="Close cookie preferences"
-            className="w-8 h-8 inline-flex items-center justify-center rounded-[4px] text-[#64748B] hover:text-[#18232D] transition-colors cursor-pointer"
+            className="w-11 h-11 md:w-8 md:h-8 inline-flex items-center justify-center rounded-[4px] text-[#64748B] hover:text-[#18232D] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-6 space-y-4 max-h-[65vh] overflow-y-auto">
-          <p className="text-[13.5px] text-[#64748B] leading-relaxed">
+          <p className="text-[14px] text-[#64748B] leading-relaxed">
             No third-party analytics or marketing trackers are connected during this demonstration
             phase. Live chat is the only optional third-party service and is chosen separately.
             Your choices are stored locally in your browser.
@@ -92,7 +92,7 @@ function CookieModalContent({
             <div className="p-4 flex items-start justify-between gap-4 bg-[#F8F9F7]">
               <div>
                 <p className="text-[14px] font-medium text-[#18232D]">Strictly Necessary</p>
-                <p className="text-[12.5px] text-[#64748B] mt-0.5">
+                <p className="text-[13px] text-[#64748B] mt-0.5">
                   Required to store your cookie consent choice. No support form details are saved.
                 </p>
               </div>
@@ -102,7 +102,7 @@ function CookieModalContent({
             <label className="p-4 flex items-start justify-between gap-4 cursor-pointer">
               <div>
                 <p className="text-[14px] font-medium text-[#18232D]">Preferences</p>
-                <p className="text-[12.5px] text-[#64748B] mt-0.5">
+                <p className="text-[13px] text-[#64748B] mt-0.5">
                   Remembers display and regional options when available.
                 </p>
               </div>
@@ -117,7 +117,7 @@ function CookieModalContent({
             <label className="p-4 flex items-start justify-between gap-4 cursor-pointer">
               <div>
                 <p className="text-[14px] font-medium text-[#18232D]">Live Chat (Tawk.to)</p>
-                <p className="text-[12.5px] text-[#64748B] mt-0.5">
+                <p className="text-[13px] text-[#64748B] mt-0.5">
                   Loads the third-party, AI-assisted support chat. Tawk.to sets its own cookies and
                   receives your IP address, browser details, pages viewed and messages. Not changed
                   by Reject Non-Essential; switch it off here to withdraw.
@@ -134,7 +134,7 @@ function CookieModalContent({
             <label className="p-4 flex items-start justify-between gap-4 cursor-pointer">
               <div>
                 <p className="text-[14px] font-medium text-[#18232D]">Analytics</p>
-                <p className="text-[12.5px] text-[#64748B] mt-0.5">
+                <p className="text-[13px] text-[#64748B] mt-0.5">
                   Reserved for future anonymous storefront performance measurement.
                 </p>
               </div>
@@ -149,7 +149,7 @@ function CookieModalContent({
             <label className="p-4 flex items-start justify-between gap-4 cursor-pointer">
               <div>
                 <p className="text-[14px] font-medium text-[#18232D]">Marketing</p>
-                <p className="text-[12.5px] text-[#64748B] mt-0.5">
+                <p className="text-[13px] text-[#64748B] mt-0.5">
                   Reserved for future campaign attribution if explicitly enabled later.
                 </p>
               </div>

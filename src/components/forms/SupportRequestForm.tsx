@@ -75,7 +75,7 @@ const supportRequestSchema = z
 type SupportRequestValues = z.input<typeof supportRequestSchema>;
 
 const inputClass =
-  "w-full h-10 px-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[14px] transition-[border-color,box-shadow] duration-[180ms] focus:border-[#315D7D] focus:ring-2 focus:ring-[#315D7D]/15 focus:outline-none";
+  "w-full h-11 px-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[16px] md:text-[14px] transition-[border-color,box-shadow] duration-[180ms] focus:border-[#315D7D] focus:ring-2 focus:ring-[#315D7D]/15 focus:outline-none";
 const labelClass = "block text-[13px] font-medium text-[#18232D] mb-1.5";
 const sectionHeadingClass =
   "font-[family-name:var(--font-manrope)] text-[19px] font-semibold text-[#18232D] mb-4";
@@ -376,7 +376,7 @@ export function SupportRequestForm() {
               </select>
               <FieldError id="sr-category-error" message={errors.issueCategory?.message} />
               {matchedService && (
-                <p className="mt-1.5 text-[12.5px] text-[#64748B]">
+                <p className="mt-1.5 text-[13px] text-[#64748B]">
                   Preselected from{" "}
                   <Link
                     href={`/services/${matchedService.slug}`}
@@ -402,10 +402,10 @@ export function SupportRequestForm() {
                   errors.description ? "sr-description-error" : "sr-description-hint"
                 }
                 {...register("description")}
-                className="w-full p-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[14px] transition-[border-color,box-shadow] duration-[180ms] focus:border-[#315D7D] focus:ring-2 focus:ring-[#315D7D]/15 focus:outline-none"
+                className="w-full p-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[16px] md:text-[14px] transition-[border-color,box-shadow] duration-[180ms] focus:border-[#315D7D] focus:ring-2 focus:ring-[#315D7D]/15 focus:outline-none"
               />
               <FieldError id="sr-description-error" message={errors.description?.message} />
-              <p id="sr-description-hint" className="mt-1 text-[12.5px] text-[#64748B]">
+              <p id="sr-description-hint" className="mt-1 text-[13px] text-[#64748B]">
                 Do not include passwords or payment details.
               </p>
             </div>
@@ -413,7 +413,7 @@ export function SupportRequestForm() {
         </div>
 
         <div className="pt-5 border-t border-[#E2E6E9]">
-          <label className="inline-flex items-start gap-2.5 text-[13.5px] text-[#475569] cursor-pointer">
+          <label className="inline-flex items-start gap-2.5 text-[14px] text-[#475569] cursor-pointer">
             <input
               type="checkbox"
               aria-invalid={Boolean(errors.privacyConsent)}
@@ -443,13 +443,13 @@ export function SupportRequestForm() {
         <ul className="divide-y divide-[#E2E6E9] text-[14px]">
           <li className="py-3">
             <p className="font-medium text-[#18232D]">Helpful details to include</p>
-            <p className="text-[12.5px] text-[#64748B] leading-relaxed mt-0.5">
+            <p className="text-[13px] text-[#64748B] leading-relaxed mt-0.5">
               Exact error wording, indicator light pattern, and whether the printer worked before.
             </p>
           </li>
           <li className="py-3">
             <p className="font-medium text-[#18232D]">Try the guides first</p>
-            <p className="text-[12.5px] text-[#64748B] leading-relaxed mt-0.5">
+            <p className="text-[13px] text-[#64748B] leading-relaxed mt-0.5">
               Many common problems are covered in the{" "}
               <Link href="/troubleshooting" className="text-[#315D7D] underline underline-offset-2">
                 troubleshooting guides
@@ -459,7 +459,7 @@ export function SupportRequestForm() {
           </li>
           <li className="py-3">
             <p className="font-medium text-[#18232D]">Prefer to call?</p>
-            <p className="text-[12.5px] text-[#64748B] leading-relaxed mt-0.5">
+            <p className="text-[13px] text-[#64748B] leading-relaxed mt-0.5">
               {tollFreeCopy.brandedLabel}: <TollFreeContact variant="inline" />. Calling is
               optional; you can use this form instead.
             </p>
@@ -471,7 +471,7 @@ export function SupportRequestForm() {
             <ShieldCheck className="w-4 h-4 text-[#315D7D]" aria-hidden="true" />
             <span>We never ask for</span>
           </p>
-          <ul className="mt-2.5 space-y-1.5 text-[13.5px] text-[#475569]">
+          <ul className="mt-2.5 space-y-1.5 text-[14px] text-[#475569]">
             {neverAskedFor.map((item) => (
               <li key={item} className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#64748B] mt-2 shrink-0" />
@@ -492,7 +492,7 @@ export function SupportRequestForm() {
           {isSubmitting ? "Validating..." : "Submit Demo Support Request"}
         </Button>
 
-        <p className="text-[12.5px] text-[#64748B] leading-relaxed">
+        <p className="text-[13px] text-[#64748B] leading-relaxed">
           {siteConfig.independentDisclosure}
         </p>
       </aside>

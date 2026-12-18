@@ -9,21 +9,23 @@ import { EASE_OUT_EXPO } from "@/lib/motion";
 
 interface FaqAccordionProps {
   items: FaqItem[];
+  /** Drops the top rule when the list already sits inside a bordered card. */
+  flush?: boolean;
 }
 
-export function FaqAccordion({ items }: FaqAccordionProps) {
+export function FaqAccordion({ items, flush = false }: FaqAccordionProps) {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
   const prefersReduced = useReducedMotion();
 
   return (
-    <div className="border-t border-[#E2E6E9] divide-y divide-[#E2E6E9]">
+    <div className={cn("divide-y divide-[#E2E6E9]", !flush && "border-t border-[#E2E6E9]")}>
       {items.map((item) => {
         const isOpen = openId === item.id;
         const panelId = `${item.id}-panel`;
         const buttonId = `${item.id}-trigger`;
 
         return (
-          <div key={item.id} className="py-5">
+          <div key={item.id} className="py-1">
             <h3>
               <button
                 id={buttonId}
@@ -31,7 +33,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? null : item.id)}
-                className="w-full flex items-start justify-between gap-6 text-left cursor-pointer group"
+                className="w-full flex items-start justify-between gap-6 py-4 text-left cursor-pointer group"
               >
                 <span className="font-[family-name:var(--font-manrope)] text-[16px] sm:text-[17px] font-semibold text-[#18232D] group-hover:text-[#315D7D] transition-colors duration-200">
                   {item.question}
@@ -58,8 +60,8 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                   transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
                   className="overflow-hidden"
                 >
-                  <div className="pt-3 pr-8">
-                    <p className="text-[14.5px] sm:text-[15px] text-[#64748B] leading-relaxed">
+                  <div className="pb-4 pr-8 sm:pr-11">
+                    <p className="text-[15px] sm:text-[15px] text-[#64748B] leading-relaxed">
                       {item.answer}
                     </p>
                   </div>

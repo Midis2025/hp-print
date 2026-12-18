@@ -6,7 +6,7 @@ export function SupportCtaSection() {
   return (
     <section className="pf-section bg-[#E8EDF1] border-t border-[#E2E6E9]">
       <div className="pf-container">
-        <div className="max-w-3xl mx-auto bg-white border border-[#E2E6E9] rounded-[4px] p-7 sm:p-10">
+        <div className="max-w-3xl mx-auto bg-white border border-[#E2E6E9] rounded-[4px] p-6 sm:p-10">
           <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#315D7D] mb-2">
             Technical Support Request
           </p>
@@ -27,7 +27,7 @@ export function SupportCtaSection() {
             </ButtonLink>
           </div>
 
-          <p className="mt-5 pt-4 border-t border-[#E2E6E9] text-[12.5px] text-[#64748B] leading-relaxed">
+          <p className="mt-5 pt-4 border-t border-[#E2E6E9] text-[13px] text-[#64748B] leading-relaxed">
             {siteConfig.independentDisclosure}
           </p>
         </div>

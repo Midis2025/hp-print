@@ -46,7 +46,7 @@ export function TroubleshootingCatalogueClient({ guides }: TroubleshootingCatalo
 
   const chipClass = (isActive: boolean) =>
     cn(
-      "h-9 px-3 text-[13px] font-medium rounded-[4px] border transition-colors duration-[180ms] cursor-pointer",
+      "h-11 md:h-9 px-3 text-[13px] font-medium rounded-[4px] border transition-colors duration-[180ms] cursor-pointer",
       isActive
         ? "border-[#315D7D] bg-[#E8EDF1] text-[#18232D]"
         : "border-[#E2E6E9] bg-white text-[#64748B] hover:text-[#18232D] hover:border-[#315D7D]"
@@ -71,12 +71,12 @@ export function TroubleshootingCatalogueClient({ guides }: TroubleshootingCatalo
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search guides: offline, paper jam, scanner..."
-                className="w-full h-10 pl-9 pr-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[13.5px] text-[#18232D] placeholder:text-[#94A3B8] focus:border-[#315D7D] focus:outline-none"
+                className="w-full h-11 md:h-10 pl-9 pr-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[16px] md:text-[14px] text-[#18232D] placeholder:text-[#94A3B8] focus:border-[#315D7D] focus:outline-none"
               />
             </div>
           </div>
 
-          <p className="text-[13.5px] text-[#64748B]" role="status">
+          <p className="text-[14px] text-[#64748B]" role="status">
             Showing{" "}
             <span className="font-semibold text-[#18232D] tabular-nums">
               {filteredGuides.length}
@@ -117,7 +117,7 @@ export function TroubleshootingCatalogueClient({ guides }: TroubleshootingCatalo
           <h2 className="font-[family-name:var(--font-manrope)] text-[19px] font-semibold text-[#18232D]">
             No troubleshooting guides match your search
           </h2>
-          <p className="mt-2 text-[14.5px] text-[#64748B] max-w-md mx-auto">
+          <p className="mt-2 text-[15px] text-[#64748B] max-w-md mx-auto">
             Try a shorter term, clear the filters, or describe the problem in a support request.
           </p>
           <div className="mt-6">
@@ -135,13 +135,13 @@ export function TroubleshootingCatalogueClient({ guides }: TroubleshootingCatalo
               className="group bg-white border border-[#E2E6E9] rounded-[4px] p-5 flex flex-col justify-between gap-4 h-full transition-[border-color,box-shadow] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:border-[#315D7D] md:hover:shadow-[0_6px_20px_rgba(24,35,45,0.05)]"
             >
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#64748B] mb-1.5">
+                <p className="text-[12px] font-medium uppercase tracking-[0.09em] text-[#64748B] mb-1.5">
                   {guide.categoryLabel}
                 </p>
                 <h2 className="font-[family-name:var(--font-manrope)] text-[17px] font-semibold text-[#18232D] md:group-hover:text-[#315D7D] transition-colors">
                   {guide.title}
                 </h2>
-                <p className="mt-2 text-[13.5px] text-[#64748B] leading-relaxed">
+                <p className="mt-2 text-[14px] text-[#64748B] leading-relaxed">
                   {guide.problemDescription}
                 </p>
               </div>

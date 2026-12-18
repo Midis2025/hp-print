@@ -29,7 +29,7 @@ const enquirySchema = z.object({
 type EnquiryValues = z.infer<typeof enquirySchema>;
 
 const fieldClass =
-  "w-full h-10 px-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[14px] transition-[border-color,box-shadow] duration-[180ms] focus:border-[#315D7D] focus:ring-2 focus:ring-[#315D7D]/15 focus:outline-none";
+  "w-full h-11 px-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[16px] md:text-[14px] transition-[border-color,box-shadow] duration-[180ms] focus:border-[#315D7D] focus:ring-2 focus:ring-[#315D7D]/15 focus:outline-none";
 
 export function ContactEnquiryForm() {
   const searchParams = useSearchParams();
@@ -110,7 +110,7 @@ export function ContactEnquiryForm() {
             className="mb-6 p-4 bg-[#E8EDF1] border border-[#CBD5E1] rounded-[4px] flex items-start gap-3"
           >
             <Info className="w-5 h-5 text-[#315D7D] shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="text-[13.5px] text-[#18232D] leading-relaxed">
+            <div className="text-[14px] text-[#18232D] leading-relaxed">
               <p className="font-semibold">
                 Demonstration Only: Enquiry Not Sent ({demoResult.referenceId})
               </p>
@@ -218,7 +218,7 @@ export function ContactEnquiryForm() {
             ))}
           </select>
           {enquiryType === "printer-support" && (
-            <p className="mt-1.5 text-[12.5px] text-[#64748B]">
+            <p className="mt-1.5 text-[13px] text-[#64748B]">
               For a specific fault, the{" "}
               <Link href="/support-request" className="text-[#315D7D] underline underline-offset-2">
                 technical support request form
@@ -266,7 +266,7 @@ export function ContactEnquiryForm() {
             {...register("message")}
             placeholder="Describe your question. Do not include passwords or payment details."
             aria-invalid={Boolean(errors.message)}
-            className="w-full p-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[14px] transition-[border-color,box-shadow] duration-[180ms] focus:border-[#315D7D] focus:ring-2 focus:ring-[#315D7D]/15 focus:outline-none"
+            className="w-full p-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[16px] md:text-[14px] transition-[border-color,box-shadow] duration-[180ms] focus:border-[#315D7D] focus:ring-2 focus:ring-[#315D7D]/15 focus:outline-none"
           />
           <AnimatePresence>
             {errors.message && (

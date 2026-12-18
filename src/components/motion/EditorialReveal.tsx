@@ -18,7 +18,16 @@ export function EditorialImageReveal({
   const { isMobile } = useViewportMotion();
 
   if (prefersReduced) {
-    return <div className={className}>{children}</div>;
+    return (
+      <motion.div
+        initial={false}
+        animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)" }}
+        transition={{ duration: 0 }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   return (
@@ -60,7 +69,16 @@ export function EditorialTextReveal({
   const { isMobile } = useViewportMotion();
 
   if (prefersReduced) {
-    return <div className={className}>{children}</div>;
+    return (
+      <motion.div
+        initial={false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0 }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   return (

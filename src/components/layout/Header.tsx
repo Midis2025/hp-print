@@ -91,7 +91,7 @@ export function Header() {
       <div className="bg-[#E8EDF1] border-b border-[#E2E6E9] text-[#18232D]">
         <div className="pf-container py-2 flex items-center justify-center text-center lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
           <span className="hidden lg:block" aria-hidden="true" />
-          <p className="text-[12px] sm:text-[12.5px] leading-snug text-[#18232D]">
+          <p className="text-[12px] sm:text-[13px] leading-snug text-[#18232D]">
             {siteConfig.announcementText}
           </p>
           <TollFreeContact variant="header" className="hidden lg:inline-flex justify-self-end" />
@@ -101,7 +101,7 @@ export function Header() {
       <header className="sticky top-0 z-40 bg-white border-b border-[#E2E6E9]">
         <div className="pf-container h-16 md:h-[72px] flex items-center justify-between gap-4 xl:gap-6">
           {/* Left: Mobile Trigger + Neutral Text Wordmark */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 lg:gap-3">
             <button
               ref={mobileTriggerRef}
               type="button"
@@ -109,14 +109,14 @@ export function Header() {
               aria-label="Open navigation menu"
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 -ml-1.5 rounded-[4px] text-[#18232D] hover:bg-[#F8F9F7] transition-colors duration-[180ms]"
+              className="lg:hidden inline-flex shrink-0 items-center justify-center w-11 h-11 -ml-2.5 rounded-[4px] text-[#18232D] hover:bg-[#F8F9F7] transition-colors duration-[180ms]"
             >
               <Menu className="w-5 h-5" />
             </button>
 
             <Link
               href="/"
-              className="inline-flex items-center gap-2 shrink-0 focus-visible:outline-2"
+              className="inline-flex items-center gap-2 shrink-0 min-h-11 focus-visible:outline-2"
               aria-label={`${siteConfig.brandName} homepage`}
             >
               <span className="font-[family-name:var(--font-manrope)] text-[20px] font-bold tracking-[-0.03em] text-[#18232D]">
@@ -169,7 +169,7 @@ export function Header() {
                           className="absolute left-0 top-full pt-1 w-80 z-50"
                         >
                           <div className="bg-white border border-[#E2E6E9] rounded-[4px] shadow-sm py-2">
-                            <div className="px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#64748B]">
+                            <div className="px-4 py-1.5 text-[12px] font-medium uppercase tracking-[0.1em] text-[#64748B]">
                               Support Services
                             </div>
                             {services.map((svc) => (
@@ -179,7 +179,7 @@ export function Header() {
                                 onClick={() => setCatOpenPath(null)}
                                 className="block px-4 py-2 hover:bg-[#F8F9F7] transition-colors duration-150"
                               >
-                                <div className="text-[13.5px] font-medium text-[#18232D]">
+                                <div className="text-[14px] font-medium text-[#18232D]">
                                   {svc.title}
                                 </div>
                                 <div className="text-[12px] text-[#64748B] line-clamp-1">
@@ -227,13 +227,13 @@ export function Header() {
           </nav>
 
           {/* Right: Search Support & Get Support CTA */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpenPath(isSearchOpen ? null : pathname)}
               aria-label={isSearchOpen ? "Close support search" : "Search support topics"}
               aria-expanded={isSearchOpen}
-              className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-[4px] text-[#18232D] hover:bg-[#F8F9F7] hover:text-[#315D7D] transition-colors duration-[180ms] cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-11 min-w-11 lg:h-9 lg:min-w-0 px-2.5 rounded-[4px] text-[#18232D] hover:bg-[#F8F9F7] hover:text-[#315D7D] transition-colors duration-[180ms] cursor-pointer"
             >
               {isSearchOpen ? (
                 <X className="w-[18px] h-[18px]" />
@@ -245,7 +245,7 @@ export function Header() {
 
             <Link
               href="/support-request"
-              className="inline-flex items-center justify-center h-9 px-3.5 sm:px-4 bg-[#315D7D] hover:bg-[#254861] text-white text-[13px] font-medium rounded-[4px] transition-[background-color,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] whitespace-nowrap"
+              className="inline-flex items-center justify-center h-11 lg:h-9 px-3.5 sm:px-4 bg-[#315D7D] hover:bg-[#254861] text-white text-[13px] font-medium rounded-[4px] transition-[background-color,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] whitespace-nowrap"
             >
               Get Support
             </Link>
@@ -277,11 +277,11 @@ export function Header() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search support topics: offline, Wi-Fi, driver, scanner, paper jam..."
-                  className="flex-1 bg-transparent text-[14px] text-[#18232D] placeholder:text-[#64748B] focus:outline-none py-1.5"
+                  className="flex-1 min-w-0 bg-transparent text-[16px] md:text-[14px] text-[#18232D] placeholder:text-[#64748B] focus:outline-none py-1.5"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-1.5 text-[13px] font-medium bg-[#315D7D] text-white rounded-[4px] hover:bg-[#254861] transition-colors duration-[180ms] cursor-pointer"
+                  className="inline-flex items-center h-11 md:h-9 px-4 text-[13px] font-medium bg-[#315D7D] text-white rounded-[4px] hover:bg-[#254861] transition-colors duration-[180ms] cursor-pointer"
                 >
                   Search
                 </button>
@@ -333,66 +333,66 @@ export function Header() {
                       mobileTriggerRef.current?.focus();
                     }}
                     aria-label="Close navigation menu"
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-[4px] text-[#18232D] hover:bg-[#F8F9F7]"
+                    className="inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-[4px] text-[#18232D] hover:bg-[#F8F9F7]"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
-                <nav aria-label="Mobile menu" className="px-5 py-6 space-y-1">
+                <nav aria-label="Mobile menu" className="px-5 py-4">
                   <Link
                     href="/"
                     onClick={() => setMobileMenuPath(null)}
-                    className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
+                    className="flex items-center min-h-11 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
                   >
                     Home
                   </Link>
                   <Link
                     href="/services"
                     onClick={() => setMobileMenuPath(null)}
-                    className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
+                    className="flex items-center min-h-11 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
                   >
                     Services
                   </Link>
                   <Link
                     href="/troubleshooting"
                     onClick={() => setMobileMenuPath(null)}
-                    className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
+                    className="flex items-center min-h-11 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
                   >
                     Troubleshooting
                   </Link>
                   <Link
                     href="/printer-setup"
                     onClick={() => setMobileMenuPath(null)}
-                    className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
+                    className="flex items-center min-h-11 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
                   >
                     Printer Setup
                   </Link>
                   <Link
                     href="/about"
                     onClick={() => setMobileMenuPath(null)}
-                    className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
+                    className="flex items-center min-h-11 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
                   >
                     About Us
                   </Link>
                   <Link
                     href="/faq"
                     onClick={() => setMobileMenuPath(null)}
-                    className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
+                    className="flex items-center min-h-11 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
                   >
                     FAQ
                   </Link>
                   <Link
                     href="/contact"
                     onClick={() => setMobileMenuPath(null)}
-                    className="block py-2.5 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
+                    className="flex items-center min-h-11 text-[15px] font-medium text-[#18232D] border-b border-[#E2E6E9]/60"
                   >
                     Contact
                   </Link>
                   <Link
                     href="/support-request"
                     onClick={() => setMobileMenuPath(null)}
-                    className="block py-2.5 text-[15px] font-semibold text-[#315D7D]"
+                    className="flex items-center min-h-11 text-[15px] font-semibold text-[#315D7D]"
                   >
                     Get Support
                   </Link>

@@ -40,7 +40,7 @@ export function ServiceStrip() {
                   aria-hidden="true"
                 />
                 <div>
-                  <h2 className="font-[family-name:var(--font-manrope)] text-[14.5px] font-semibold text-[#18232D]">
+                  <h2 className="font-[family-name:var(--font-manrope)] text-[15px] font-semibold text-[#18232D]">
                     {item.title}
                   </h2>
                   <p className="mt-1 text-[13px] text-[#64748B] leading-relaxed">

@@ -73,7 +73,7 @@ export default async function TroubleshootingGuidePage({ params }: GuidePageProp
   ];
 
   return (
-    <div className="bg-[#F8F9F7] py-10 md:py-14">
+    <div className="bg-[#F8F9F7] pf-page">
       <div className="pf-container">
         <Breadcrumbs
           items={[
@@ -82,13 +82,13 @@ export default async function TroubleshootingGuidePage({ params }: GuidePageProp
           ]}
         />
 
-        <div className="max-w-4xl">
-          <div className="pb-8 border-b border-[#E2E6E9]">
+        <div className="max-w-5xl">
+          <div className="pb-8 border-b border-[#E2E6E9] [&>*]:max-w-[44rem]">
             <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#315D7D] mb-2">
               Troubleshooting Guide · {guide.categoryLabel}
             </p>
             <h1 className="pf-page-title text-[#18232D]">{guide.title}</h1>
-            <p className="mt-3 text-[15.5px] text-[#64748B] leading-relaxed">
+            <p className="mt-3 text-[16px] text-[#64748B] leading-relaxed">
               {guide.problemDescription}
             </p>
           </div>
@@ -97,12 +97,12 @@ export default async function TroubleshootingGuidePage({ params }: GuidePageProp
             {/* Table of Contents */}
             <nav
               aria-label="Guide sections"
-              className="md:col-span-4 bg-white border border-[#E2E6E9] rounded-[4px] p-5 md:sticky md:top-24"
+              className="md:col-span-4 lg:col-span-3 bg-white border border-[#E2E6E9] rounded-[4px] p-5 md:sticky md:top-24"
             >
-              <p className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#64748B] mb-3">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#64748B] mb-3">
                 Contents
               </p>
-              <ul className="space-y-2 text-[13.5px]">
+              <ul className="space-y-2 text-[14px]">
                 {contents.map((entry) => (
                   <li key={entry.id}>
                     <a
@@ -117,7 +117,7 @@ export default async function TroubleshootingGuidePage({ params }: GuidePageProp
             </nav>
 
             {/* Guide Body */}
-            <article className="md:col-span-8 bg-white border border-[#E2E6E9] rounded-[4px] p-6 sm:p-8 space-y-8">
+            <article className="md:col-span-8 lg:col-span-9 bg-white border border-[#E2E6E9] rounded-[4px] p-6 sm:p-8 space-y-8">
               <section id="problem" className="scroll-mt-24">
                 <h2 className={sectionHeadingClass}>1. Problem description</h2>
                 <p className="text-[15px] text-[#475569] leading-relaxed">
@@ -142,7 +142,7 @@ export default async function TroubleshootingGuidePage({ params }: GuidePageProp
 
               <section id="steps" className="scroll-mt-24">
                 <h2 className={sectionHeadingClass}>5. Step-by-step guidance</h2>
-                <ol className="border border-[#E2E6E9] rounded-[4px] divide-y divide-[#E2E6E9] text-[14.5px]">
+                <ol className="border border-[#E2E6E9] rounded-[4px] divide-y divide-[#E2E6E9] text-[15px]">
                   {guide.stepByStepGuidance.map((step, idx) => (
                     <li key={step} className="px-4 sm:px-5 py-3.5 flex items-start gap-4">
                       <span className="text-[#64748B] font-medium tabular-nums shrink-0">
@@ -167,7 +167,7 @@ export default async function TroubleshootingGuidePage({ params }: GuidePageProp
 
               <section id="related" className="scroll-mt-24">
                 <h2 className={sectionHeadingClass}>7. Related support resources</h2>
-                <ul className="border border-[#E2E6E9] rounded-[4px] divide-y divide-[#E2E6E9] text-[14.5px]">
+                <ul className="border border-[#E2E6E9] rounded-[4px] divide-y divide-[#E2E6E9] text-[15px]">
                   <li>
                     <Link
                       href={`/services/${guide.relatedServiceSlug}`}
@@ -216,7 +216,7 @@ export default async function TroubleshootingGuidePage({ params }: GuidePageProp
                     All Troubleshooting Guides
                   </ButtonLink>
                 </div>
-                <p className="mt-5 text-[12.5px] text-[#64748B] leading-relaxed">
+                <p className="mt-5 text-[13px] text-[#64748B] leading-relaxed">
                   {siteConfig.independentDisclosure}
                 </p>
               </section>

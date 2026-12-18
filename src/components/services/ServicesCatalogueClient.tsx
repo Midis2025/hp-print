@@ -108,7 +108,7 @@ export function ServicesCatalogueClient({ allServices }: ServicesCatalogueClient
             value={search}
             onChange={(e) => updateQuery({ q: e.target.value || null })}
             placeholder="Offline, Wi-Fi, driver..."
-            className="w-full h-10 pl-9 pr-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[13.5px] text-[#18232D] placeholder:text-[#94A3B8] focus:border-[#315D7D] focus:outline-none"
+            className="w-full h-11 md:h-10 pl-9 pr-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[16px] md:text-[14px] text-[#18232D] placeholder:text-[#94A3B8] focus:border-[#315D7D] focus:outline-none"
           />
         </div>
       </div>
@@ -117,7 +117,7 @@ export function ServicesCatalogueClient({ allServices }: ServicesCatalogueClient
         <legend className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#18232D] mb-3">
           Issue Type
         </legend>
-        <div className="space-y-2 text-[13.5px]">
+        <div className="space-y-2 text-[14px]">
           <label className="flex items-center gap-2.5 cursor-pointer text-[#18232D]">
             <input
               type="radio"
@@ -154,27 +154,27 @@ export function ServicesCatalogueClient({ allServices }: ServicesCatalogueClient
   );
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-[16.5rem_minmax(0,1fr)] gap-8 items-start">
       <aside
         aria-label="Support service filters"
-        className="hidden lg:block lg:col-span-3 bg-white border border-[#E2E6E9] rounded-[4px] p-6"
+        className="hidden lg:block bg-white border border-[#E2E6E9] rounded-[4px] p-5 xl:p-6"
       >
         {filterSidebarContent}
       </aside>
 
-      <div className="lg:col-span-9">
+      <div className="min-w-0">
         <div className="bg-white border border-[#E2E6E9] rounded-[4px] px-4 py-3 mb-6 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setIsMobileFilterOpen(true)}
-              className="lg:hidden inline-flex items-center gap-2 h-9 px-3 border border-[#E2E6E9] rounded-[4px] text-[13px] font-medium text-[#18232D] hover:border-[#315D7D] cursor-pointer"
+              className="lg:hidden inline-flex items-center gap-2 h-11 px-3 border border-[#E2E6E9] rounded-[4px] text-[13px] font-medium text-[#18232D] hover:border-[#315D7D] cursor-pointer"
             >
               <SlidersHorizontal className="w-4 h-4" />
               <span>Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}</span>
             </button>
 
-            <p className="text-[13.5px] text-[#64748B]" role="status">
+            <p className="text-[14px] text-[#64748B]" role="status">
               Showing{" "}
               <span className="font-semibold text-[#18232D] tabular-nums">
                 {filteredServices.length}
@@ -191,7 +191,7 @@ export function ServicesCatalogueClient({ allServices }: ServicesCatalogueClient
               id="catalogue-sort"
               value={sort}
               onChange={(e) => updateQuery({ sort: e.target.value })}
-              className="h-9 px-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[13px] font-medium text-[#18232D] focus:border-[#315D7D] focus:outline-none cursor-pointer"
+              className="h-11 md:h-9 px-3 bg-white border border-[#E2E6E9] rounded-[4px] text-[16px] md:text-[13px] font-medium text-[#18232D] focus:border-[#315D7D] focus:outline-none cursor-pointer"
             >
               <option value="recommended">Recommended</option>
               <option value="name-asc">Service Name (A–Z)</option>
@@ -204,7 +204,7 @@ export function ServicesCatalogueClient({ allServices }: ServicesCatalogueClient
             <h3 className="font-[family-name:var(--font-manrope)] text-[19px] font-semibold text-[#18232D]">
               No support services match your search
             </h3>
-            <p className="mt-2 text-[14.5px] text-[#64748B] max-w-md mx-auto">
+            <p className="mt-2 text-[15px] text-[#64748B] max-w-md mx-auto">
               Try a broader term such as &ldquo;offline&rdquo; or &ldquo;Wi-Fi&rdquo;, or clear the
               active filters to view every support topic.
             </p>
@@ -255,7 +255,7 @@ export function ServicesCatalogueClient({ allServices }: ServicesCatalogueClient
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
                   aria-label="Close filter drawer"
-                  className="w-8 h-8 inline-flex items-center justify-center rounded-[4px] text-[#64748B] hover:text-[#18232D]"
+                  className="w-11 h-11 -mr-2 inline-flex items-center justify-center rounded-[4px] text-[#64748B] hover:text-[#18232D]"
                 >
                   <X className="w-4 h-4" />
                 </button>

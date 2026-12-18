@@ -12,24 +12,24 @@ export const metadata: Metadata = {
 
 export default function FaqPage() {
   return (
-    <div className="bg-[#F8F9F7] py-10 md:py-14">
+    <div className="bg-[#F8F9F7] pf-page">
       <div className="pf-container">
         <Breadcrumbs items={[{ label: "Frequently Asked Questions" }]} />
 
-        <div className="mb-10 pb-8 border-b border-[#E2E6E9] max-w-2xl">
+        <div className="pf-page-header">
           <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#315D7D] mb-2">
             Support & Guidance
           </p>
           <h1 className="pf-page-title text-[#18232D]">Frequently Asked Questions</h1>
-          <p className="mt-3 text-[15.5px] text-[#64748B] leading-relaxed">
+          <p className="mt-3 text-[16px] text-[#64748B] leading-relaxed">
             Short answers to common printer problems. Steps vary by printer model and operating
             system, so check your manufacturer&apos;s official documentation for exact instructions.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-8 bg-white border border-[#E2E6E9] rounded-[4px] px-6 sm:px-8 py-4">
-            <FaqAccordion items={faqs} />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="lg:col-span-8 bg-white border border-[#E2E6E9] rounded-[4px] px-5 sm:px-8 py-2">
+            <FaqAccordion items={faqs} flush />
           </div>
 
           <aside className="lg:col-span-4 space-y-4">

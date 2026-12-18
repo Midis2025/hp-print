@@ -69,7 +69,7 @@ export function ServiceDetailsClient({ service }: ServiceDetailsClientProps) {
               type="button"
               onClick={() => setIsLightboxOpen(true)}
               aria-label="Enlarge image"
-              className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 h-9 px-3 bg-white/95 border border-[#E2E6E9] rounded-[4px] text-[12.5px] font-medium text-[#18232D] hover:border-[#315D7D] hover:text-[#315D7D] transition-[border-color,color,transform] duration-[180ms] active:scale-[0.97] cursor-pointer"
+              className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 h-11 md:h-9 px-3 bg-white/95 border border-[#E2E6E9] rounded-[4px] text-[13px] font-medium text-[#18232D] hover:border-[#315D7D] hover:text-[#315D7D] transition-[border-color,color,transform] duration-[180ms] active:scale-[0.97] cursor-pointer"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               <span>Zoom</span>
@@ -118,11 +118,11 @@ export function ServiceDetailsClient({ service }: ServiceDetailsClientProps) {
             <span className="text-[12px] font-medium text-[#64748B]">Support Service</span>
           </div>
 
-          <h1 className="font-[family-name:var(--font-manrope)] text-[28px] sm:text-[34px] font-semibold text-[#18232D] leading-tight">
+          <h1 className="pf-detail-title text-[#18232D]">
             {service.title}
           </h1>
 
-          <p className="mt-4 text-[15.5px] text-[#475569] leading-relaxed">
+          <p className="mt-4 text-[16px] text-[#475569] leading-relaxed">
             {service.shortDescription}
           </p>
 
@@ -170,7 +170,7 @@ export function ServiceDetailsClient({ service }: ServiceDetailsClientProps) {
             </ButtonLink>
           </div>
 
-          <p className="mt-5 text-[12.5px] text-[#64748B] leading-relaxed">
+          <p className="mt-5 text-[13px] text-[#64748B] leading-relaxed">
             {siteConfig.independentDisclosure}
           </p>
         </div>
@@ -209,7 +209,7 @@ export function ServiceDetailsClient({ service }: ServiceDetailsClientProps) {
                   type="button"
                   onClick={() => setIsLightboxOpen(false)}
                   aria-label="Close image zoom"
-                  className="w-8 h-8 inline-flex items-center justify-center rounded-[4px] text-[#64748B] hover:text-[#18232D] transition-colors cursor-pointer"
+                  className="w-11 h-11 md:w-8 md:h-8 inline-flex items-center justify-center rounded-[4px] text-[#64748B] hover:text-[#18232D] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -244,7 +244,7 @@ export function ServiceDetailsClient({ service }: ServiceDetailsClientProps) {
                       type="button"
                       onClick={() => setSelectedIndex(idx)}
                       className={cn(
-                        "px-3 py-1.5 text-[12.5px] font-medium rounded-[4px] border transition-colors duration-[180ms] cursor-pointer",
+                        "px-3 py-1.5 text-[13px] font-medium rounded-[4px] border transition-colors duration-[180ms] cursor-pointer",
                         idx === selectedIndex
                           ? "border-[#315D7D] bg-[#E8EDF1] text-[#18232D]"
                           : "border-[#E2E6E9] text-[#64748B] hover:text-[#18232D]"

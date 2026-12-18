@@ -71,13 +71,13 @@ export default function HomePage() {
                 className="group bg-[#F8F9F7] border border-[#E2E6E9] rounded-[4px] p-5 flex flex-col justify-between gap-4 h-full transition-[border-color,box-shadow] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:border-[#315D7D] md:hover:bg-white md:hover:shadow-[0_6px_20px_rgba(24,35,45,0.05)]"
               >
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-[0.09em] text-[#64748B] mb-1.5">
+                  <p className="text-[12px] font-medium uppercase tracking-[0.09em] text-[#64748B] mb-1.5">
                     {issue.categoryLabel}
                   </p>
                   <h3 className="font-[family-name:var(--font-manrope)] text-[17px] font-semibold text-[#18232D] md:group-hover:text-[#315D7D] transition-colors">
                     {issue.title}
                   </h3>
-                  <p className="mt-2 text-[13.5px] text-[#64748B] leading-relaxed">
+                  <p className="mt-2 text-[14px] text-[#64748B] leading-relaxed">
                     {issue.problemDescription}
                   </p>
                 </div>
@@ -121,7 +121,7 @@ export default function HomePage() {
               </p>
               <Link
                 href="/faq"
-                className="mt-5 inline-block text-[14px] font-medium text-[#315D7D] hover:text-[#254861] underline underline-offset-4"
+                className="mt-3 inline-flex items-center min-h-11 text-[14px] font-medium text-[#315D7D] hover:text-[#254861] underline underline-offset-4"
               >
                 View full FAQ page
               </Link>

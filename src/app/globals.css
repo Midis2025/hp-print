@@ -38,6 +38,11 @@
     font-family: var(--font-heading);
     color: var(--color-text-primary);
     letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
   }
 
   *:focus-visible {
@@ -57,13 +62,25 @@
   }
 }
 
+/*
+ * Layout system
+ * Container: 1440px max, gutters 20 / 24 / 32 / 40 / 48 / 64px.
+ * Vertical rhythm follows a 4/8px scale: sections 48 / 64 / 80 / 96px.
+ */
 .pf-container {
   width: 100%;
-  max-width: 1440px;
+  max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
   padding-left: 20px;
   padding-right: 20px;
+}
+
+@media (min-width: 640px) {
+  .pf-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -73,20 +90,28 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .pf-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
 @media (min-width: 1280px) {
   .pf-container {
-    padding-left: 56px;
-    padding-right: 56px;
+    padding-left: 48px;
+    padding-right: 48px;
   }
 }
 
 @media (min-width: 1440px) {
   .pf-container {
-    padding-left: 72px;
-    padding-right: 72px;
+    padding-left: 64px;
+    padding-right: 64px;
   }
 }
 
+/* Homepage and marketing sections. */
 .pf-section {
   padding-top: 48px;
   padding-bottom: 48px;
@@ -94,8 +119,15 @@
 
 @media (min-width: 768px) {
   .pf-section {
-    padding-top: 72px;
-    padding-bottom: 72px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pf-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
   }
 }
 
@@ -106,29 +138,71 @@
   }
 }
 
+/* Inner pages: tighter under the header, more room before the footer. */
+.pf-page {
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+
+@media (min-width: 768px) {
+  .pf-page {
+    padding-top: 48px;
+    padding-bottom: 72px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .pf-page {
+    padding-top: 56px;
+    padding-bottom: 96px;
+  }
+}
+
+/* Title block at the top of an inner page: full-width rule, readable text measure. */
+.pf-page-header {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pf-page-header > * {
+  max-width: 44rem;
+}
+
+/*
+ * Type scale (Manrope headings). Sizes are fluid between the mobile and desktop values:
+ * hero 36-60px, page title 34-52px, section title 28-40px, subheading 20-26px.
+ */
 .pf-hero-title {
-  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
-  line-height: 1.04;
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  line-height: 1.08;
   font-weight: 600;
   letter-spacing: -0.03em;
 }
 
 .pf-page-title {
-  font-size: clamp(2.125rem, 3.4vw, 3.25rem);
-  line-height: 1.08;
+  font-size: clamp(2.125rem, 1.35rem + 2.2vw, 3.25rem);
+  line-height: 1.1;
   font-weight: 600;
   letter-spacing: -0.025em;
 }
 
+.pf-detail-title {
+  font-size: clamp(1.75rem, 1.1rem + 1.6vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
 .pf-section-title {
-  font-size: clamp(1.75rem, 2.5vw, 2.625rem);
-  line-height: 1.14;
+  font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
+  line-height: 1.15;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .pf-subheading {
-  font-size: clamp(1.25rem, 1.6vw, 1.625rem);
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
   line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.015em;

@@ -10,7 +10,7 @@ export default function NotFound() {
             Error 404
           </p>
           <h1 className="pf-page-title text-[#18232D]">Page not found</h1>
-          <p className="mt-4 text-[15.5px] text-[#64748B] leading-relaxed">
+          <p className="mt-4 text-[16px] text-[#64748B] leading-relaxed">
             The support service, troubleshooting guide or page you requested does not exist on
             this site.
           </p>

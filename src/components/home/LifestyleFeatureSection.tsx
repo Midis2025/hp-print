@@ -9,9 +9,9 @@ import {
 
 export function LifestyleFeatureSection() {
   return (
-    <section className="bg-[#E8EDF1] border-y border-[#E2E6E9]">
-      <div className="pf-container py-14 md:py-20 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <section className="pf-section bg-[#E8EDF1] border-y border-[#E2E6E9]">
+      <div className="pf-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7">
             <EditorialImageReveal className="relative aspect-[16/10] w-full bg-[#DCE2E7] border border-[#D4DBE1] rounded-[4px] overflow-hidden">
               <Image
@@ -31,7 +31,7 @@ export function LifestyleFeatureSection() {
             <h2 className="pf-section-title text-[#18232D]">
               Making Printer Support Simpler
             </h2>
-            <p className="mt-4 text-[15.5px] text-[#475569] leading-relaxed">
+            <p className="mt-4 text-[16px] text-[#475569] leading-relaxed">
               HP-Print is an independent printer technical support platform focused on making
               printer-related problems easier to understand. Our support resources cover printer
               installation, wireless connectivity, driver configuration, printing errors and
@@ -41,7 +41,7 @@ export function LifestyleFeatureSection() {
               Our objective is to provide clear troubleshooting information and a straightforward
               way for users to request further assistance.
             </p>
-            <p className="mt-3 text-[12.5px] text-[#475569] leading-relaxed">
+            <p className="mt-3 text-[13px] text-[#475569] leading-relaxed">
               {siteConfig.independentDisclosure}
             </p>
 

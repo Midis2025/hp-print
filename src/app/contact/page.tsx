@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#F8F9F7] py-10 md:py-14">
+    <div className="bg-[#F8F9F7] pf-page">
       <div className="pf-container">
         <Breadcrumbs items={[{ label: "Contact" }]} />
 
-        <div className="mb-10 pb-8 border-b border-[#E2E6E9] max-w-2xl">
+        <div className="pf-page-header">
           <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#315D7D] mb-2">
             Enquiry & Assistance
           </p>
           <h1 className="pf-page-title text-[#18232D]">Contact {siteConfig.brandName}</h1>
-          <p className="mt-3 text-[15.5px] text-[#64748B] leading-relaxed">
+          <p className="mt-3 text-[16px] text-[#64748B] leading-relaxed">
             Send a general question or a short printer support enquiry using the form below. For
             a specific fault, the technical support request form collects the right details.
           </p>
@@ -78,7 +78,7 @@ export default function ContactPage() {
               <h2 className="font-[family-name:var(--font-manrope)] text-[17px] font-semibold text-[#18232D]">
                 Have a specific printer fault?
               </h2>
-              <p className="mt-1.5 text-[13.5px] text-[#64748B] leading-relaxed">
+              <p className="mt-1.5 text-[14px] text-[#64748B] leading-relaxed">
                 The support request form asks for your printer, operating system and connection
                 type so the issue can be understood properly.
               </p>
@@ -88,7 +88,7 @@ export default function ContactPage() {
                   <ArrowRight className="w-4 h-4" />
                 </ButtonLink>
               </div>
-              <p className="mt-4 pt-4 border-t border-[#E2E6E9] text-[12.5px] text-[#64748B] leading-relaxed">
+              <p className="mt-4 pt-4 border-t border-[#E2E6E9] text-[13px] text-[#64748B] leading-relaxed">
                 {siteConfig.independentDisclosure}
               </p>
             </div>

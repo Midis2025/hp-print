@@ -39,14 +39,14 @@ export function PrinterTypesSection() {
                   <h3 className="font-[family-name:var(--font-manrope)] text-[17px] font-semibold text-[#18232D] md:group-hover:text-[#315D7D] transition-colors duration-200">
                     {type.title}
                   </h3>
-                  <p className="mt-2 text-[13.5px] text-[#64748B] leading-relaxed">
+                  <p className="mt-2 text-[14px] text-[#64748B] leading-relaxed">
                     {type.description}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-[#E2E6E9] text-[13px] font-medium text-[#18232D] md:group-hover:text-[#315D7D] transition-colors duration-200">
-                  <span className="truncate pr-2">{type.commonFocus}</span>
-                  <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 md:group-hover:translate-x-0.5" />
+                <div className="flex items-start justify-between pt-3 border-t border-[#E2E6E9] text-[13px] font-medium text-[#18232D] md:group-hover:text-[#315D7D] transition-colors duration-200">
+                  <span className="pr-3 leading-snug">{type.commonFocus}</span>
+                  <ArrowRight className="w-4 h-4 mt-0.5 shrink-0 transition-transform duration-200 md:group-hover:translate-x-0.5" />
                 </div>
               </div>
             </Link>

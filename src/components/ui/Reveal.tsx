@@ -13,7 +13,16 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
-    return <div className={className}>{children}</div>;
+    return (
+      <motion.div
+        initial={false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0 }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   return (

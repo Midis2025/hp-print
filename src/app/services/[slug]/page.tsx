@@ -56,7 +56,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   }));
 
   return (
-    <div className="bg-[#F8F9F7] py-10 md:py-14">
+    <div className="bg-[#F8F9F7] pf-page">
       <div className="pf-container">
         <Breadcrumbs
           items={[
@@ -79,14 +79,14 @@ export default async function ServicePage({ params }: ServicePageProps) {
               <p className="text-[15px] text-[#475569] leading-relaxed">
                 {service.fullDescription}
               </p>
-              <p className="mt-3 text-[12.5px] text-[#64748B]">
+              <p className="mt-3 text-[13px] text-[#64748B]">
                 Exact menus and steps vary by printer model, firmware and operating system version.
               </p>
             </div>
 
             <div>
               <h3 className={listHeadingClass}>Common Symptoms</h3>
-              <ul className="space-y-2 text-[14.5px] text-[#475569]">
+              <ul className="space-y-2 text-[15px] text-[#475569]">
                 {service.commonSymptoms.map((symptom) => (
                   <li key={symptom} className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#315D7D] mt-2 shrink-0" />
@@ -98,7 +98,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
             <div>
               <h3 className={listHeadingClass}>Possible Causes</h3>
-              <ul className="space-y-2 text-[14.5px] text-[#475569]">
+              <ul className="space-y-2 text-[15px] text-[#475569]">
                 {service.possibleCauses.map((cause) => (
                   <li key={cause} className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#64748B] mt-2 shrink-0" />

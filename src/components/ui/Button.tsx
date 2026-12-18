@@ -17,13 +17,13 @@ const variantStyles: Record<Variant, string> = {
 };
 
 const sizeStyles: Record<Size, string> = {
-  sm: "h-9 px-3.5 text-[13px]",
+  sm: "h-11 md:h-9 px-3.5 text-[13px]",
   md: "h-11 px-5 text-[14px]",
   lg: "h-12 px-6 text-[15px]",
 };
 
 const baseClass =
-  "inline-flex items-center justify-center gap-2 rounded-[4px] font-medium tracking-[-0.01em] transition-[background-color,border-color,color,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-[4px] font-medium tracking-[-0.01em] transition-[background-color,border-color,color,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 max-w-full whitespace-nowrap max-[400px]:whitespace-normal max-[400px]:text-center max-[400px]:leading-tight";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;

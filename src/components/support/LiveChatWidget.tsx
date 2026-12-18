@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import Script from "next/script";
 import { useConsentStore } from "@/store/consentStore";
 import { useHydrated } from "@/hooks/useHydrated";
@@ -19,14 +19,16 @@ import { useHydrated } from "@/hooks/useHydrated";
  *   and reloads the page, since a loaded third-party script cannot be stopped in place.
  *
  * Lifecycle
- *   consent saved -> Tawk_API configured -> embed script (next/script, lazyOnload,
- *   injected once) -> Tawk_API.onLoad -> Tawk.to's own launcher appears.
+ *   consent saved -> Tawk_API callbacks registered -> embed script (next/script, lazyOnload,
+ *   injected once) -> Tawk_API.onLoad -> Tawk.to's own launcher appears -> automatic opening.
  *
  * Automatic opening
- * - On desktop-width screens the chat opens by itself once per browser session, 5 seconds
- *   after Tawk.to reports that it has loaded. It never loads Tawk.to or grants consent: it
- *   only acts once the widget is already running. It is skipped on small screens, when the
- *   visitor has already opened the chat, and while a conversation is in progress.
+ * - On desktop-width screens the chat opens by itself once per browser session, 2 seconds
+ *   after Tawk.to reports that it has loaded, through Tawk_API.maximize(). It never loads
+ *   Tawk.to or grants consent: it only acts once the widget is already running. It is skipped
+ *   on small screens and once the visitor has opened the chat. While the cookie preferences
+ *   modal is open it waits, and runs when the modal closes. After it has run, a chat the
+ *   visitor closes stays closed for the rest of the session.
  *
  * Layout
  * - Tawk.to's launcher is hidden while the cookie preferences modal is open and, on small
@@ -38,6 +40,8 @@ import { useHydrated } from "@/hooks/useHydrated";
 
 interface TawkApi {
   customStyle?: { zIndex?: number | string };
+  /** Set by Tawk.to itself once the widget has finished loading. */
+  onLoaded?: boolean;
   onLoad?: () => void;
   onChatMaximized?: () => void;
   onChatMinimized?: () => void;
@@ -65,7 +69,7 @@ const EMBED_SRC = `https://embed.tawk.to/${PROPERTY_ID}/${WIDGET_ID}`;
 const WIDGET_Z_INDEX = 40;
 
 /** Delay between Tawk.to finishing loading and the chat opening by itself. */
-const AUTO_OPEN_DELAY_MS = 5000;
+const AUTO_OPEN_DELAY_MS = 2000;
 /** Screens at least this wide get the automatic opening; phones and tablets stay minimized. */
 const AUTO_OPEN_QUERY = "(min-width: 1024px)";
 const AUTO_OPEN_SESSION_KEY = "hp-print-chat-auto-opened";
@@ -109,6 +113,8 @@ function syncWidgetVisibility() {
 }
 
 let autoOpenTimer: number | undefined;
+/** True once Tawk.to has reported that the widget is running. */
+let isWidgetLoaded = false;
 
 function hasAutoOpenedThisSession() {
   try {
@@ -130,24 +136,46 @@ function markChatOpenedThisSession() {
   }
 }
 
-/** Opens the chat once per session on desktop, a short while after Tawk.to has loaded. */
+/**
+ * Opens the full chat panel once per session on desktop, a short while after Tawk.to has
+ * loaded. The session is only marked as done when the panel is open, so an attempt that
+ * had to be skipped (cookie preferences modal open) is made again when it is called next.
+ */
 function scheduleAutoOpen() {
-  if (autoOpenTimer !== undefined || hasAutoOpenedThisSession()) return;
+  if (!isWidgetLoaded || autoOpenTimer !== undefined || hasAutoOpenedThisSession()) return;
   if (!window.matchMedia(AUTO_OPEN_QUERY).matches) return;
 
   autoOpenTimer = window.setTimeout(() => {
     autoOpenTimer = undefined;
     const api = window.Tawk_API;
-    const isBlocked =
-      hasAutoOpenedThisSession() ||
-      !window.matchMedia(AUTO_OPEN_QUERY).matches ||
-      useConsentStore.getState().isModalOpen ||
-      !useConsentStore.getState().preferences.liveChat ||
-      (api?.isChatMaximized?.() ?? false) ||
-      (api?.isChatOngoing?.() ?? false);
+    const { isModalOpen, preferences } = useConsentStore.getState();
+    if (hasAutoOpenedThisSession() || !preferences.liveChat || isModalOpen) return;
+    if (!window.matchMedia(AUTO_OPEN_QUERY).matches || !api?.maximize) return;
+
+    if (!(api.isChatMaximized?.() ?? false)) {
+      api.showWidget?.();
+      api.maximize();
+    }
     markChatOpenedThisSession();
-    if (!isBlocked) api?.maximize?.();
   }, AUTO_OPEN_DELAY_MS);
+}
+
+function handleWidgetLoaded() {
+  isWidgetLoaded = true;
+  syncWidgetVisibility();
+  scheduleAutoOpen();
+}
+
+/** Runs a callback that was already set on Tawk_API before this component's own. */
+function chain(previous: (() => void) | undefined, next: () => void) {
+  if (!previous) return next;
+  return () => {
+    try {
+      previous();
+    } finally {
+      next();
+    }
+  };
 }
 
 function isTawkStorageKey(name: string) {
@@ -189,25 +217,30 @@ export function LiveChatWidget() {
   const hasChatConsent = useConsentStore((s) => s.preferences.liveChat);
   const isConsentModalOpen = useConsentStore((s) => s.isModalOpen);
 
+  // A widget that is somehow already running is reused: the embed script is not injected again.
+  const [wasAlreadyRunning] = useState(
+    () => typeof window !== "undefined" && window.Tawk_API?.onLoaded === true
+  );
+
   const isEnabled = IS_CONFIGURED && hydrated && hasChatConsent;
   const isBannerOnBottomEdge = isMobile && !hasResponded && !isConsentModalOpen;
 
-  // Runs before next/script schedules the download: Tawk.to reads these values only once.
+  // Runs before next/script schedules the download, so onLoad is registered before the embed
+  // script exists. Tawk.to reads these values only once.
   useLayoutEffect(() => {
     if (!isEnabled || embedRequested) return;
     embedRequested = true;
 
     const api: TawkApi = window.Tawk_API ?? {};
     api.customStyle = { zIndex: WIDGET_Z_INDEX };
-    api.onLoad = () => {
-      syncWidgetVisibility();
-      scheduleAutoOpen();
-    };
+    api.onLoad = chain(api.onLoad, handleWidgetLoaded);
     // Opened by the visitor before the timer fired: the automatic opening is no longer needed.
-    api.onChatMaximized = markChatOpenedThisSession;
-    api.onChatMinimized = syncWidgetVisibility;
+    api.onChatMaximized = chain(api.onChatMaximized, markChatOpenedThisSession);
+    api.onChatMinimized = chain(api.onChatMinimized, syncWidgetVisibility);
     window.Tawk_API = api;
-    window.Tawk_LoadStart = new Date();
+    window.Tawk_LoadStart = window.Tawk_LoadStart ?? new Date();
+    // Already initialized: onLoad will not fire again, so continue from here.
+    if (api.onLoaded === true) handleWidgetLoaded();
   }, [isEnabled]);
 
   // Chat consent withdrawn (or never given): make sure nothing from Tawk.to stays behind.
@@ -224,13 +257,15 @@ export function LiveChatWidget() {
     clearTawkBrowserData();
   }, [hydrated, isEnabled]);
 
-  // Keeps Tawk.to's launcher out of the way of the consent modal and the mobile cookie banner.
+  // Keeps Tawk.to's launcher out of the way of the consent modal and the mobile cookie banner,
+  // and makes an automatic opening that waited for the modal once it has closed.
   useEffect(() => {
     if (!isEnabled) return;
     syncWidgetVisibility();
+    if (!isConsentModalOpen) scheduleAutoOpen();
   }, [isEnabled, isConsentModalOpen, isBannerOnBottomEdge]);
 
-  if (!isEnabled) {
+  if (!isEnabled || wasAlreadyRunning) {
     return null;
   }
 
